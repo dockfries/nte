@@ -103,7 +103,7 @@ GameMode.onExit(({ next }) => {
 // ─── Player Events ───
 
 PlayerEvent.onConnect(({ player, next }) => {
-  player.charset = "iso-8859-1"; // Set to your charset
+  player.inputCharset = player.outputCharset = "iso-8859-1"; // Set to your charset
   player.toggleSpectating(true);
   // PAWN: SetPlayerTime(playerid, gProjectHour, 00)
   player.setTime(ProjectManager.hour, 0);
@@ -204,7 +204,6 @@ function cancelMouse(player: Player) {
 }
 
 function handleClick(player: Player, idx: number) {
-
   switch (idx) {
     // ─── Dialog actions (PAWN: SetMouse(false) + dialog) ───
     case 1:
