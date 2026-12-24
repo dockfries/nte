@@ -504,10 +504,10 @@ export async function confirmMode(player: Player, s: PlayerState) {
     try {
       const dlg = new Dialog({
         style: DialogStylesEnum.MSGBOX,
-        caption: $t("interactive.confirm_title"),
-        info: $t("interactive.confirm_info"),
-        button1: $t("interactive.confirm_yes"),
-        button2: $t("interactive.confirm_no"),
+        caption: $t("interactive.confirm_title", null, locale),
+        info: $t("interactive.confirm_info", null, locale),
+        button1: $t("interactive.confirm_yes", null, locale),
+        button2: $t("interactive.confirm_no", null, locale),
       });
       const resp = await dlg.show(player);
       if (resp.response) {
@@ -582,8 +582,8 @@ export async function manualMode(player: Player, s: PlayerState) {
         style: DialogStylesEnum.INPUT,
         caption: $t("size.title", null, locale),
         info: `X Y: ${d!.pos[0].toFixed(2)} ${d!.pos[1].toFixed(2)}`,
-        button1: $t("interactive.btn_set"),
-        button2: $t("interactive.btn_back"),
+        button1: $t("interactive.btn_set", null, locale),
+        button2: $t("interactive.btn_back", null, locale),
       });
       const resp = await dlg.show(player);
       if (resp.response && resp.inputText) {
@@ -600,8 +600,8 @@ export async function manualMode(player: Player, s: PlayerState) {
         style: DialogStylesEnum.INPUT,
         caption: $t("size.title", null, locale),
         info: `X Y: ${d!.textSize[0].toFixed(2)} ${d!.textSize[1].toFixed(2)}`,
-        button1: $t("interactive.btn_set"),
-        button2: $t("interactive.btn_back"),
+        button1: $t("interactive.btn_set", null, locale),
+        button2: $t("interactive.btn_back", null, locale),
       });
       const resp = await dlg.show(player);
       if (resp.response && resp.inputText) {
@@ -618,8 +618,8 @@ export async function manualMode(player: Player, s: PlayerState) {
         style: DialogStylesEnum.INPUT,
         caption: $t("size.title", null, locale),
         info: `X Y: ${d!.letterSize[0].toFixed(3)} ${d!.letterSize[1].toFixed(3)}`,
-        button1: $t("interactive.btn_set"),
-        button2: $t("interactive.btn_back"),
+        button1: $t("interactive.btn_set", null, locale),
+        button2: $t("interactive.btn_back", null, locale),
       });
       const resp = await dlg.show(player);
       if (resp.response && resp.inputText) {
@@ -634,10 +634,10 @@ export async function manualMode(player: Player, s: PlayerState) {
       const d = TextDrawManager.getData(id);
       const dlg = new Dialog({
         style: DialogStylesEnum.INPUT,
-        caption: $t("interactive.outline_title"),
-        info: $t("interactive.outline_value", [String(d!.outline)]),
-        button1: $t("interactive.btn_set"),
-        button2: $t("interactive.btn_back"),
+        caption: $t("interactive.outline_title", null, locale),
+        info: $t("interactive.outline_value", [String(d!.outline)], locale),
+        button1: $t("interactive.btn_set", null, locale),
+        button2: $t("interactive.btn_back", null, locale),
       });
       const resp = await dlg.show(player);
       if (resp.response && resp.inputText) {
@@ -651,10 +651,10 @@ export async function manualMode(player: Player, s: PlayerState) {
       const d = TextDrawManager.getData(id);
       const dlg = new Dialog({
         style: DialogStylesEnum.INPUT,
-        caption: $t("interactive.shadow_title"),
-        info: $t("interactive.shadow_value", [String(d!.shadow)]),
-        button1: $t("interactive.btn_set"),
-        button2: $t("interactive.btn_back"),
+        caption: $t("interactive.shadow_title", null, locale),
+        info: $t("interactive.shadow_value", [String(d!.shadow)], locale),
+        button1: $t("interactive.btn_set", null, locale),
+        button2: $t("interactive.btn_back", null, locale),
       });
       const resp = await dlg.show(player);
       if (resp.response && resp.inputText) {
@@ -669,10 +669,10 @@ export async function manualMode(player: Player, s: PlayerState) {
     } else if (s.mode === "undo") {
       const dlg = new Dialog({
         style: DialogStylesEnum.INPUT,
-        caption: $t("interactive.undo_index_title"),
-        info: $t("interactive.undo_index_info", [String(UndoRedoManager.total)]),
-        button1: $t("interactive.undo_index_go"),
-        button2: $t("interactive.btn_back"),
+        caption: $t("interactive.undo_index_title", null, locale),
+        info: $t("interactive.undo_index_info", [String(UndoRedoManager.total)], locale),
+        button1: $t("interactive.undo_index_go", null, locale),
+        button2: $t("interactive.btn_back", null, locale),
       });
       const resp = await dlg.show(player);
       if (resp.response && resp.inputText) {
@@ -730,10 +730,10 @@ export async function manualMode(player: Player, s: PlayerState) {
       ][idx];
       const dlg = new Dialog({
         style: DialogStylesEnum.INPUT,
-        caption: $t("interactive.pmodel_title"),
+        caption: $t("interactive.pmodel_title", null, locale),
         info: `${labels[idx]}: ${current}`,
-        button1: $t("interactive.btn_set"),
-        button2: $t("interactive.btn_back"),
+        button1: $t("interactive.btn_set", null, locale),
+        button2: $t("interactive.btn_back", null, locale),
       });
       const resp = await dlg.show(player);
       if (resp.response && resp.inputText) {
