@@ -11,6 +11,8 @@ import { HudManager } from "../managers/HudManager";
 import { maxPage, pagePos1, pagePos2, pageIndexArray } from "../utils/helpers";
 import { getSpriteLibs, type SpriteLib } from "../constants/sprites";
 import { COLORS } from "../constants/colors";
+import { $t } from "../i18n";
+import { getPlayerLocale } from "../features/spawn";
 
 // ---------------------------------------------------------------------------
 //  Constants (matching PAWN #define)
@@ -46,6 +48,9 @@ let cachedSelection = "";
 
 /** Flag indicating the browser GUI is currently active. */
 let isOpen = false;
+
+/** Locale used for the browser's title text. */
+let browserLocale = "en_US";
 
 /** Optional callback invoked when the browser closes (PAWN: calls NewMenu). */
 let closeCallback: (() => void) | null = null;
@@ -172,7 +177,7 @@ function loadLibrary(libIndex: number): void {
 
   // Update header
   if (gui[2]) {
-    gui[2]!.setString(`Sprite Browser :: ${lib.name}`);
+    gui[2]!.setString($t("sprite.title_lib", [lib.name], browserLocale));
     gui[2]!.showAll();
   }
 
@@ -233,7 +238,7 @@ function createAllGuiElements(): void {
     2,
     135,
     103,
-    "Sprite Browser",
+    $t("sprite.title", null, browserLocale),
     1,
     0.17,
     1,
@@ -573,6 +578,8 @@ function handleClick({
  * @param onClose Optional callback invoked when the browser is closed (PAWN: invokes NewMenu)
  */
 export function openSpriteBrowser(player: Player, onClose?: () => void): void {
+  browserLocale = getPlayerLocale(player);
+
   // Ensure sprite library is initialised
   const libs = getSpriteLibs();
   spriteLibNames = libs.map((l: SpriteLib) => l.name);

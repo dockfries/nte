@@ -41,12 +41,12 @@
     "error_name_invalid": "Invalid characters in name.",
     "error_name_exists": "A project with that name already exists.",
     "error_load_failed": "Failed to load project settings.",
-    "error_textdraw_load": "Failed to load textdraw {0}.",
+    "error_textdraw_load": "Failed to load textdraw %s.",
     "error_no_open": "No project open.",
     "error_delete_open": "Close the project first.",
-    "info_created": "Project \"{0}\" created.",
+    "info_created": "Project \"%s\" created.",
     "info_closed": "Project closed.",
-    "info_deleted": "Project \"{0}\" deleted."
+    "info_deleted": "Project \"%s\" deleted."
   },
   "project_new": {
     "title": "新建项目",
@@ -340,8 +340,8 @@
     "btn2": "返回",
     "error": "暂无可恢复的文本绘图。",
     "info": "文本绘图已恢复。新索引号: %s",
-    "restored": "TextDraw restored. New index: {0}",
-    "restored_all": "All data restored. Total: {0}"
+    "restored": "TextDraw restored. New index: %s",
+    "restored_all": "All data restored. Total: %s"
   },
   "deleted_clear": {
     "title": "清除所有数据",
@@ -415,7 +415,30 @@
     "content_52": "设为全局",
     "content_53": "设为玩家",
     "btn1": "选择",
-    "btn2": "返回"
+    "btn2": "返回",
+    "btn_confirm": "确认",
+    "btn_cancel": "取消",
+    "error_1": "当前没有已分组的文本绘图。",
+    "error_2": "分组中没有找到符合条件的文本项。",
+    "info_1": "所有文本绘图已分组。",
+    "info_2": "所有文本绘图已取消分组。",
+    "info_3": "普通文本绘图已分组。",
+    "info_4": "Sprite 精灵图已分组。",
+    "info_5": "预览模型文本绘图已分组。",
+    "info_6": "已复制分组文本绘图。共复制 %s 个文本绘图。",
+    "info_7": "已复制并选中分组文本绘图。共复制 %s 个文本绘图。",
+    "info_8": "所有分组文本绘图已删除。共删除 %s 个文本绘图。",
+    "info_8_confirm": "确定要删除 %s 个分组文本绘图吗？",
+    "info_9": "已更新所有分组文本绘图的位置。",
+    "info_10": "已更新所有分组文本绘图的文本大小。",
+    "info_11": "已修改所有分组文本绘图的文本。",
+    "info_12": "已将所有分组文本绘图的字体修改为 %s。",
+    "info_13": "已修改所有分组文本绘图的对齐方式。",
+    "info_14": "已修改所有分组文本绘图的字体比例。",
+    "info_15": "已修改所有分组文本绘图的颜色。",
+    "info_16": "已修改所有分组文本绘图的边框设置。",
+    "info_17": "已修改所有分组文本绘图的可点击设置。",
+    "info_18": "已修改所有分组文本绘图的全局/玩家设置。"
   },
   "color_mode": {
     "1": "文本颜色",
@@ -470,11 +493,10 @@
     "content_3": "{70a1ff}仅 Y 偏移：{ffffff}0 值",
     "btn_1": "更新",
     "btn_2": "关闭",
-    "error_1": "输入的值不正确。",
-    "info_1": "信息"
+    "error_1": "输入的值不正确。"
   },
   "interactive": {
-    "start": "Arrow keys: {0}. ENTER: save. N: manual.",
+    "start": "Arrow keys: %s. ENTER: save. N: manual.",
     "start_pmodel": "Arrow keys: change value. ENTER: save. N: manual.",
     "start_undo": "LEFT/RIGHT: browse. ENTER: confirm. N: jump.",
     "start_sel": "LEFT/RIGHT: switch. ENTER: confirm.",
@@ -484,8 +506,8 @@
     "saved": "Changes saved.",
     "saved_undo": "Saved.",
     "cancelled": "Cancelled.",
-    "selected": "Selected: {0}",
-    "index": "Index: {0}",
+    "selected": "Selected: %s",
+    "index": "Index: %s",
     "no_undo": "No undo data.",
     "no_grouped": "No grouped items.",
     "group_saved": "Group changes saved.",
@@ -496,11 +518,11 @@
     "btn_set": "Set",
     "btn_back": "Back",
     "outline_title": "Outline",
-    "outline_value": "Value: {0}",
+    "outline_value": "Value: %s",
     "shadow_title": "Shadow",
-    "shadow_value": "Value: {0}",
+    "shadow_value": "Value: %s",
     "undo_index_title": "Undo Index",
-    "undo_index_info": "Index (1-{0}):",
+    "undo_index_info": "Index (1-%s):",
     "undo_index_go": "Go",
     "pmodel_title": "Preview Model"
   },
@@ -514,6 +536,6 @@
   },
   "sprite": {
     "title": "Sprite Browser",
-    "title_lib": "Sprite Browser :: {0}"
+    "title_lib": "Sprite Browser :: %s"
   }
 }

@@ -41,12 +41,12 @@
     "error_name_invalid": "Invalid characters in name.",
     "error_name_exists": "A project with that name already exists.",
     "error_load_failed": "Failed to load project settings.",
-    "error_textdraw_load": "Failed to load textdraw {0}.",
+    "error_textdraw_load": "Failed to load textdraw %s.",
     "error_no_open": "No project open.",
     "error_delete_open": "Close the project first.",
-    "info_created": "Project \"{0}\" created.",
+    "info_created": "Project \"%s\" created.",
     "info_closed": "Project closed.",
-    "info_deleted": "Project \"{0}\" deleted."
+    "info_deleted": "Project \"%s\" deleted."
   },
   "project_new": {
     "title": "Yeni Proje Oluştur",
@@ -332,8 +332,8 @@
     "btn2": "Geri",
     "error": "Silinmiş bir textdraw bulunamadı.",
     "info": "TextDraw geri yüklendi. Yeni Index Numarası: %s",
-    "restored": "TextDraw restored. New index: {0}",
-    "restored_all": "All data restored. Total: {0}"
+    "restored": "TextDraw restored. New index: %s",
+    "restored_all": "All data restored. Total: %s"
   },
   "deleted_clear": {
     "title": "Tüm Verileri Sil",
@@ -481,7 +481,7 @@
     "error_1": "Hatalı değer girdiniz."
   },
   "interactive": {
-    "start": "Arrow keys: {0}. ENTER: save. N: manual.",
+    "start": "Arrow keys: %s. ENTER: save. N: manual.",
     "start_pmodel": "Arrow keys: change value. ENTER: save. N: manual.",
     "start_undo": "LEFT/RIGHT: browse. ENTER: confirm. N: jump.",
     "start_sel": "LEFT/RIGHT: switch. ENTER: confirm.",
@@ -491,8 +491,8 @@
     "saved": "Changes saved.",
     "saved_undo": "Saved.",
     "cancelled": "Cancelled.",
-    "selected": "Selected: {0}",
-    "index": "Index: {0}",
+    "selected": "Selected: %s",
+    "index": "Index: %s",
     "no_undo": "No undo data.",
     "no_grouped": "No grouped items.",
     "group_saved": "Group changes saved.",
@@ -503,11 +503,11 @@
     "btn_set": "Set",
     "btn_back": "Back",
     "outline_title": "Outline",
-    "outline_value": "Value: {0}",
+    "outline_value": "Value: %s",
     "shadow_title": "Shadow",
-    "shadow_value": "Value: {0}",
+    "shadow_value": "Value: %s",
     "undo_index_title": "Undo Index",
-    "undo_index_info": "Index (1-{0}):",
+    "undo_index_info": "Index (1-%s):",
     "undo_index_go": "Go",
     "pmodel_title": "Preview Model"
   },
@@ -521,6 +521,6 @@
   },
   "sprite": {
     "title": "Sprite Browser",
-    "title_lib": "Sprite Browser :: {0}"
+    "title_lib": "Sprite Browser :: %s"
   }
 }

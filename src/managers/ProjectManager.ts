@@ -99,7 +99,7 @@ export class ProjectManager {
   static load(player: Player, name: string): boolean {
     const locale = getPlayerLocale(player);
     if (ProjectManager._isOpen && ProjectManager._name === name) {
-      msgError(player, $t("project.error_already_loaded", null, locale));
+      msgError(player, $t("project_action.error_1", null, locale));
       return false;
     }
     if (ProjectManager._isOpen) {
@@ -140,7 +140,7 @@ export class ProjectManager {
     player.selectTextDraw(COLORS.MOUSE_DEFAULT);
     const g = loaded.filter((t) => t.globalPlayer === 0).length;
     const p = loaded.filter((t) => t.globalPlayer === 1).length;
-    msgInfo(player, $t("project.info", [name, String(g), String(p), String(g + p)], locale));
+    msgInfo(player, $t("project_action.info", [name, String(g), String(p), String(g + p)], locale));
     return true;
   }
 

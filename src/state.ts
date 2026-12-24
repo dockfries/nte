@@ -21,6 +21,9 @@ export interface PlayerState {
   swapIndex?: number;
   selId?: number;
   spawnMode?: number;
+  /** Cumulative group position offset while the gpos mode is active. */
+  groupOffsetX?: number;
+  groupOffsetY?: number;
   /** Per-player flag: whether the textdraw selection mouse cursor is enabled */
   mouseEnabled?: boolean;
 

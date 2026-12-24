@@ -4,7 +4,7 @@ import { TextDrawManager } from "../managers/TextDrawManager";
 import { UndoRedoManager } from "../managers/UndoRedoManager";
 import { HudManager } from "../managers/HudManager";
 import { COLOR_PALETTE } from "../constants/colors";
-import { formatHex, rgbaToHex, restoreMouse } from "../utils/helpers";
+import { formatHex, msgError, rgbaToHex, restoreMouse } from "../utils/helpers";
 import { getRgbaState, getState } from "../state";
 import { getPlayerLocale } from "../features/spawn";
 import { enterInteractive } from "../features/interactive";
@@ -74,10 +74,16 @@ async function showHexInput(player: Player, mode: number) {
     });
     const { response, inputText } = await dlg.show(player);
     if (!response) return showColorMenu(player, mode);
-    if (!inputText) return showHexInput(player, mode);
+    if (!inputText) {
+      msgError(player, $t("color_hex.error", null, locale));
+      return showHexInput(player, mode);
+    }
 
     const result = formatHex(inputText);
-    if (result.error) return showHexInput(player, mode);
+    if (result.error) {
+      msgError(player, $t("color_hex.error", null, locale));
+      return showHexInput(player, mode);
+    }
 
     const id = TextDrawManager.selectedId;
     if (id === -1) return;
@@ -106,13 +112,18 @@ async function showRgbInput(player: Player, mode: number) {
     });
     const { response, inputText } = await dlg.show(player);
     if (!response) return showColorMenu(player, mode);
-    if (!inputText) return showRgbInput(player, mode);
+    if (!inputText) {
+      msgError(player, $t("color_rgb.error", null, locale));
+      return showRgbInput(player, mode);
+    }
 
     let s = inputText.replace(/rgb\(/gi, "").replace(/\)/g, "").trim();
     s = s.replace(/,\s*/g, " ");
     const parts = s.split(/\s+/).map(Number);
-    if (parts.length !== 3 || parts.some((p) => isNaN(p) || p < 0 || p > 255))
+    if (parts.length !== 3 || parts.some((p) => isNaN(p) || p < 0 || p > 255)) {
+      msgError(player, $t("color_rgb.error", null, locale));
       return showRgbInput(player, mode);
+    }
 
     const color = rgbaToHex(parts[0], parts[1], parts[2], 255);
     const id = TextDrawManager.selectedId;
@@ -142,7 +153,10 @@ async function showRgbaInput(player: Player, mode: number) {
     });
     const { response, inputText } = await dlg.show(player);
     if (!response) return showColorMenu(player, mode);
-    if (!inputText) return showRgbaInput(player, mode);
+    if (!inputText) {
+      msgError(player, $t("color_rgba.error", null, locale));
+      return showRgbaInput(player, mode);
+    }
 
     let s = inputText
       .replace(/rgba\(/gi, "")
@@ -150,8 +164,10 @@ async function showRgbaInput(player: Player, mode: number) {
       .trim();
     s = s.replace(/,\s*/g, " ");
     const parts = s.split(/\s+/).map(Number);
-    if (parts.length !== 4 || parts.some((p) => isNaN(p) || p < 0 || p > 255))
+    if (parts.length !== 4 || parts.some((p) => isNaN(p) || p < 0 || p > 255)) {
+      msgError(player, $t("color_rgba.error", null, locale));
       return showRgbaInput(player, mode);
+    }
 
     const color = rgbaToHex(parts[0], parts[1], parts[2], parts[3]);
     const id = TextDrawManager.selectedId;
@@ -211,10 +227,7 @@ function startRgbaKeys(player: Player, mode: number) {
     const names = ["R", "G", "B", "A"];
     const vals = [r, g, b, a];
     const info = names
-      .map(
-        (name, i) =>
-          `${i === idx ? "~r~~h~" : "~g~~h~"}${name}: ~w~~h~${vals[i]}`,
-      )
+      .map((name, i) => `${i === idx ? "~r~~h~" : "~g~~h~"}${name}: ~w~~h~${vals[i]}`)
       .join("   ");
     HudManager.setInfoText(info);
   };

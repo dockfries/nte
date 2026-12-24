@@ -149,7 +149,7 @@ export function startHudMove(player: Player) {
     HudManager.hideInfoText();
     if (s.mode !== "hud") return;
     const keys = player.getKeys();
-	    const speed = (keys.keys & KeysEnum.SPRINT) !== 0 ? 10 : 1;
+    const speed = (keys.keys & KeysEnum.SPRINT) !== 0 ? 10 : 1;
     if (keys.upDown < -1) {
       ProjectManager.hudY = Math.max(0, ProjectManager.hudY - speed);
       HudManager.rebuild(true);

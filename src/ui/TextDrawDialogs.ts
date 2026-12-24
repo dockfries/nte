@@ -56,6 +56,7 @@ export async function showTextEdit(player: Player): Promise<void> {
       return;
     }
     if (!inputText) {
+      msgError(player, $t("text.error", null, locale));
       await showTextEdit(player);
       return;
     }
@@ -236,7 +237,11 @@ export async function showDeletedMenu(player: Player, page: number): Promise<voi
         break;
       }
       case 4: {
-        DeletedManager.restoreAll(player);
+        if (await showDeletedRestoreConfirm(player)) {
+          DeletedManager.restoreAll(player);
+        } else {
+          await showDeletedMenu(player, page);
+        }
         break;
       }
       case 5: {
@@ -253,6 +258,25 @@ export async function showDeletedMenu(player: Player, page: number): Promise<voi
     }
   } catch {
     // DialogException
+  }
+}
+
+// Internal: confirm before restoring all deleted items. Returns true if confirmed.
+async function showDeletedRestoreConfirm(player: Player): Promise<boolean> {
+  const locale = getPlayerLocale(player);
+  const dlg = new Dialog({
+    style: DialogStylesEnum.MSGBOX,
+    caption: $t("deleted_restore.title", null, locale),
+    info: $t("deleted_restore.content_1", null, locale),
+    button1: $t("deleted_restore.btn1", null, locale),
+    button2: $t("deleted_restore.btn2", null, locale),
+  });
+
+  try {
+    const { response } = await dlg.show(player);
+    return Boolean(response);
+  } catch {
+    return false;
   }
 }
 
@@ -304,7 +328,6 @@ export async function showNewMenu(player: Player): Promise<void> {
       return;
     }
 
-
     switch (listItem) {
       case 0: {
         TextDrawManager.createDefault();
@@ -314,7 +337,9 @@ export async function showNewMenu(player: Player): Promise<void> {
       case 1: {
         // Sprite — open sprite browser; PAWN shows NewMenu on close
         const self = showNewMenu;
-        openSpriteBrowser(player, () => { self(player).catch(() => {}); });
+        openSpriteBrowser(player, () => {
+          self(player).catch(() => {});
+        });
         return;
       }
       case 2: {
@@ -452,7 +477,6 @@ export async function showGroupingMenu(player: Player): Promise<void> {
     for (const [k, v] of TextDrawManager.data) {
       if (v.group === 1) groupedIds.push(k);
     }
-
 
     // Non-actionable items (section headers, separators) just re-show
     const nonActionable = [
@@ -1067,18 +1091,17 @@ export async function showGroupTextChange(player: Player): Promise<void> {
       return;
     }
     if (!inputText) {
+      msgError(player, $t("group_text.error", null, locale));
       await showGroupTextChange(player);
       return;
     }
 
-    let count = 0;
     for (const [id] of TextDrawManager.data) {
       const d = TextDrawManager.getData(id);
       if (d && d.group === 1) {
         TextDrawManager.updateProperty(id, (td) => {
           td.string = inputText;
         });
-        count++;
       }
     }
 
@@ -1197,6 +1220,7 @@ export async function showGroupOutline(player: Player): Promise<void> {
       return;
     }
     if (!inputText) {
+      msgError(player, $t("group_outline.error", null, locale));
       await showGroupOutline(player);
       return;
     }
@@ -1252,6 +1276,7 @@ export async function showGroupShadow(player: Player): Promise<void> {
       return;
     }
     if (!inputText) {
+      msgError(player, $t("group_shadow.error", null, locale));
       await showGroupShadow(player);
       return;
     }
@@ -1307,6 +1332,7 @@ export async function showGroupColorHex(player: Player): Promise<void> {
       return;
     }
     if (!inputText) {
+      msgError(player, $t("color_hex.error", null, locale));
       await showGroupColorHex(player);
       return;
     }
@@ -1361,6 +1387,7 @@ export async function showGroupColorRGB(player: Player): Promise<void> {
       return;
     }
     if (!inputText) {
+      msgError(player, $t("color_rgb.error", null, locale));
       await showGroupColorRGB(player);
       return;
     }
@@ -1427,6 +1454,7 @@ export async function showGroupColorRGBA(player: Player): Promise<void> {
       return;
     }
     if (!inputText) {
+      msgError(player, $t("color_rgba.error", null, locale));
       await showGroupColorRGBA(player);
       return;
     }

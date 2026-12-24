@@ -12,17 +12,18 @@ export function getPlayerLocale(player: Player): string {
 }
 
 export async function showLanguageSelect(player: Player) {
+  const locale = getPlayerLocale(player);
   try {
     const entries = Object.keys(LOCALES);
-    let info = "{badc58}Language\t{badc58}File\n";
+    let info = `${$t("spawn.lang_header", null, locale)}\n`;
     for (const code of entries) {
       info += `${LOCALES[code]}\t${code}.json\n`;
     }
     const dlg = new Dialog({
       style: DialogStylesEnum.TABLIST_HEADERS,
-      caption: "Language Selection",
+      caption: $t("spawn.lang_title", null, locale),
       info,
-      button1: "Select",
+      button1: $t("spawn.lang_btn", null, locale),
       button2: "",
     });
     const { response, listItem } = await dlg.show(player);
@@ -55,42 +56,42 @@ export async function showWorkEnvironment(player: Player) {
     const state = getState(player);
     state.spawnMode = listItem;
 
-	    // Set spawn info before triggering spawn (PAWN: TogglePlayerSpectating → SetSpawnInfo → SpawnPlayer)
-	    if (listItem === 0) {
-	      player.setSpawnInfo(
-	        0,
-	        299,
-	        CONFIG.EMPTY_COORDS.x,
-	        CONFIG.EMPTY_COORDS.y,
-	        CONFIG.EMPTY_COORDS.z,
-	        90.2411,
-	        0,
-	        0,
-	        0,
-	        0,
-	        0,
-	        0,
-	      );
-	      player.toggleSpectating(false);
-	      msgInfo(player, $t("work_env.msg_1", null, locale));
-	    } else {
-	      player.setSpawnInfo(
-	        0,
-	        299,
-	        CONFIG.SPAWN_COORDS.x,
-	        CONFIG.SPAWN_COORDS.y,
-	        CONFIG.SPAWN_COORDS.z,
-	        89.9278,
-	        0,
-	        0,
-	        0,
-	        0,
-	        0,
-	        0,
-	      );
-	      player.toggleSpectating(false);
-	      msgInfo(player, $t("work_env.msg_2", null, locale));
-	    }
+    // Set spawn info before triggering spawn (PAWN: TogglePlayerSpectating → SetSpawnInfo → SpawnPlayer)
+    if (listItem === 0) {
+      player.setSpawnInfo(
+        0,
+        299,
+        CONFIG.EMPTY_COORDS.x,
+        CONFIG.EMPTY_COORDS.y,
+        CONFIG.EMPTY_COORDS.z,
+        90.2411,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+      );
+      player.toggleSpectating(false);
+      msgInfo(player, $t("work_env.msg_1", null, locale));
+    } else {
+      player.setSpawnInfo(
+        0,
+        299,
+        CONFIG.SPAWN_COORDS.x,
+        CONFIG.SPAWN_COORDS.y,
+        CONFIG.SPAWN_COORDS.z,
+        89.9278,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+      );
+      player.toggleSpectating(false);
+      msgInfo(player, $t("work_env.msg_2", null, locale));
+    }
   } catch {
     void 0;
   }

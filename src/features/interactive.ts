@@ -48,7 +48,7 @@ function exitInteractive(player: Player) {
 
 // ─── Single TD Interactive Modes ───
 
-function startGeneric(player: Player, mode: PlayerState["mode"], _label: string) {
+function startGeneric(player: Player, mode: PlayerState["mode"], label: string) {
   const id = TextDrawManager.selectedId;
   if (id < 0) return;
   // Save undo BEFORE making changes (stores the current state as snapshot)
@@ -56,7 +56,7 @@ function startGeneric(player: Player, mode: PlayerState["mode"], _label: string)
   setMode(player, mode);
   enterInteractive(player);
   const locale = getPlayerLocale(player);
-  msgInfo(player, $t("interactive.start", null, locale));
+  msgInfo(player, $t("interactive.start", [label], locale));
   return id;
 }
 
@@ -261,7 +261,8 @@ export function startPreviewModels(player: Player, propertyIndex: number) {
   setMode(player, "pmodel");
   s.selId = propertyIndex; // reuse selId to store the property index
   enterInteractive(player);
-  const locale = getPlayerLocale(player); msgInfo(player, $t("interactive.start_pmodel", null, locale));
+  const locale = getPlayerLocale(player);
+  msgInfo(player, $t("interactive.start_pmodel", null, locale));
 
   const data = TextDrawManager.getData(id);
   if (!data) return;
@@ -451,16 +452,20 @@ export function startUndo(player: Player) {
         TextDrawManager.updatePropertyAnim(id, (td) => {
           Object.assign(td, e);
         });
-      HudManager.setInfoText(`~g~~h~Index: ~w~~h~${UndoRedoManager.currentIndex + 1} / ${UndoRedoManager.total}`);
-	    }
-	    if (keys.leftRight > 1) {
-	      UndoRedoManager.goNext();
-	      const e = UndoRedoManager.applyToTextDraw(id);
-	      if (e)
-	        TextDrawManager.updatePropertyAnim(id, (td) => {
-	          Object.assign(td, e);
-	        });
-	      HudManager.setInfoText(`~g~~h~Index: ~w~~h~${UndoRedoManager.currentIndex + 1} / ${UndoRedoManager.total}`);
+      HudManager.setInfoText(
+        `~g~~h~Index: ~w~~h~${UndoRedoManager.currentIndex + 1} / ${UndoRedoManager.total}`,
+      );
+    }
+    if (keys.leftRight > 1) {
+      UndoRedoManager.goNext();
+      const e = UndoRedoManager.applyToTextDraw(id);
+      if (e)
+        TextDrawManager.updatePropertyAnim(id, (td) => {
+          Object.assign(td, e);
+        });
+      HudManager.setInfoText(
+        `~g~~h~Index: ~w~~h~${UndoRedoManager.currentIndex + 1} / ${UndoRedoManager.total}`,
+      );
     }
   }, 85);
 }
@@ -483,7 +488,7 @@ export async function confirmMode(player: Player, s: PlayerState) {
   ) {
     // Save final state to DB (all tick-based modes use updatePropertyAnim
     // which doesn't write to DB on each tick; DB write happens here on confirm)
-	    if (id >= 0) {
+    if (id >= 0) {
       const data = TextDrawManager.getData(id);
       if (data) DB.updateTextDraw(data);
     }
@@ -528,10 +533,49 @@ export async function confirmMode(player: Player, s: PlayerState) {
 }
 
 export async function manualMode(player: Player, s: PlayerState) {
-  const id = TextDrawManager.selectedId;
-  if (id < 0) return;
   const locale = getPlayerLocale(player);
   try {
+    if (s.mode === "gpos") {
+      const offsetX = s.groupOffsetX ?? 0;
+      const offsetY = s.groupOffsetY ?? 0;
+      const dlg = new Dialog({
+        style: DialogStylesEnum.INPUT,
+        caption: $t("group_offset.title", null, locale),
+        info: `${$t("group_offset.content_1", [offsetX.toFixed(1), offsetY.toFixed(1)], locale)}\n\n${$t("group_offset.content_2", null, locale)}\n${$t("group_offset.content_3", null, locale)}`,
+        button1: $t("group_offset.btn_1", null, locale),
+        button2: $t("group_offset.btn_2", null, locale),
+      });
+      const resp = await dlg.show(player);
+      if (!resp.response) return;
+
+      const raw = (resp.inputText ?? "").trim();
+      const parts = raw ? raw.split(/\s+/) : [];
+      const x = Number(parts[0]);
+      const y = Number(parts[1]);
+      if (parts.length !== 2 || !Number.isFinite(x) || !Number.isFinite(y)) {
+        msgError(player, $t("group_offset.error_1", null, locale));
+        return manualMode(player, s);
+      }
+
+      s.groupOffsetX = (s.groupOffsetX ?? 0) + x;
+      s.groupOffsetY = (s.groupOffsetY ?? 0) + y;
+      for (const [id] of TextDrawManager.data) {
+        const d = TextDrawManager.getData(id);
+        if (d && d.group === 1) {
+          TextDrawManager.updatePropertyAnim(id, (td) => {
+            td.pos[0] += x;
+            td.pos[1] += y;
+          });
+        }
+      }
+      HudManager.setInfoText(
+        `~g~~h~Offset X: ~w~~h~${(s.groupOffsetX ?? 0).toFixed(1)}     ~g~~h~Offset Y: ~w~~h~${(s.groupOffsetY ?? 0).toFixed(1)}`,
+      );
+      return;
+    }
+
+    const id = TextDrawManager.selectedId;
+    if (id < 0) return;
     if (s.mode === "pos") {
       const d = TextDrawManager.getData(id);
       const dlg = new Dialog({
@@ -640,15 +684,14 @@ export async function manualMode(player: Player, s: PlayerState) {
             TextDrawManager.updatePropertyAnim(id, (td) => {
               Object.assign(td, e);
             });
-	          HudManager.setInfoText(`~g~~h~Index: ~w~~h~${idx + 1} / ${UndoRedoManager.total}`);
+          HudManager.setInfoText(`~g~~h~Index: ~w~~h~${idx + 1} / ${UndoRedoManager.total}`);
         }
       }
     } else if (s.mode === "rgba") {
       const d = TextDrawManager.getData(id);
       if (!d) return;
       const rs = getRgbaState(player);
-      const currentColor =
-        rs.mode === 0 ? d.color : rs.mode === 1 ? d.bgColor : d.boxColor;
+      const currentColor = rs.mode === 0 ? d.color : rs.mode === 1 ? d.bgColor : d.boxColor;
       const hexStr = ((currentColor >>> 8) & 0xffffff).toString(16).padStart(6, "0");
       const dlg = new Dialog({
         style: DialogStylesEnum.INPUT,
@@ -851,8 +894,8 @@ export function startGroupPosition(player: Player) {
   enterInteractive(player);
   msgInfo(player, $t("interactive.start_gpos", null, locale));
   // PAWN: tracks cumulative offset from the starting position
-  let offsetX = 0;
-  let offsetY = 0;
+  s.groupOffsetX = 0;
+  s.groupOffsetY = 0;
   s.interval = setInterval(() => {
     HudManager.hideInfoText();
     if (s.mode !== "gpos") return;
@@ -890,13 +933,13 @@ export function startGroupPosition(player: Player) {
     }
     if (moved) {
       if (keys.leftRight < -1 || keys.leftRight > 1) {
-        offsetX += keys.leftRight < -1 ? -speed : speed;
+        s.groupOffsetX = (s.groupOffsetX ?? 0) + (keys.leftRight < -1 ? -speed : speed);
       }
       if (keys.upDown < -1 || keys.upDown > 1) {
-        offsetY += keys.upDown < -1 ? -speed : speed;
+        s.groupOffsetY = (s.groupOffsetY ?? 0) + (keys.upDown < -1 ? -speed : speed);
       }
       HudManager.setInfoText(
-        `~g~~h~Offset X: ~w~~h~${offsetX.toFixed(1)}     ~g~~h~Offset Y: ~w~~h~${offsetY.toFixed(1)}`,
+        `~g~~h~Offset X: ~w~~h~${(s.groupOffsetX ?? 0).toFixed(1)}     ~g~~h~Offset Y: ~w~~h~${(s.groupOffsetY ?? 0).toFixed(1)}`,
       );
     }
   }, 50);
@@ -999,13 +1042,11 @@ export function startGroupTextsize(player: Player, mode: number) {
     if (moved) {
       // PAWN: tracks cumulative offset for display
       if (keys.leftRight < -1 || keys.leftRight > 1) {
-        const incX =
-          mode === 5 ? (sprint ? 0.1 : 0.01) : speed;
+        const incX = mode === 5 ? (sprint ? 0.1 : 0.01) : speed;
         offsetX += keys.leftRight < -1 ? -incX : incX;
       }
       if (keys.upDown < -1 || keys.upDown > 1) {
-        const incY =
-          mode === 5 ? (sprint ? 1.0 : 0.1) : speed;
+        const incY = mode === 5 ? (sprint ? 1.0 : 0.1) : speed;
         offsetY += keys.upDown < -1 ? -incY : incY;
       }
       // PAWN: gGroupTSMode <= 4 → %.1f, gGroupTSMode == 5 → %.3f
@@ -1016,13 +1057,14 @@ export function startGroupTextsize(player: Player, mode: number) {
   }, 50);
 }
 
-export function confirmGroup(player: Player, _s: PlayerState) {
+export function confirmGroup(player: Player, s: PlayerState) {
   const locale = getPlayerLocale(player);
+  const infoKey = s.mode === "gpos" ? "grouping.info_9" : "grouping.info_10";
   setMode(player, "none");
   for (const [id] of TextDrawManager.data) {
     const d = TextDrawManager.getData(id);
     if (d && d.group === 1) DB.updateTextDraw(d);
   }
-  msgInfo(player, $t("interactive.group_saved", null, locale));
+  msgInfo(player, $t(infoKey, null, locale));
   exitInteractive(player);
 }

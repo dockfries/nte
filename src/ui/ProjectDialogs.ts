@@ -932,7 +932,6 @@ export async function showExportMenu(player: Player) {
 //  Internal export logic (SA:MP format)
 // ---------------------------------------------------------------------------
 function exportFile(player: Player, filePath: string, _baseName: string): number {
-
   const ids = TextDrawManager.getIds();
   const gCount = TextDrawManager.getGlobalNoVarCount();
   const pCount = TextDrawManager.getPlayerNoVarCount();
@@ -1147,7 +1146,6 @@ function exportFile(player: Player, filePath: string, _baseName: string): number
 //  Internal export logic (open.mp format)
 // ---------------------------------------------------------------------------
 function exportFileOmp(player: Player, filePath: string): number {
-
   const ids = TextDrawManager.getIds();
   const gCount = TextDrawManager.getGlobalNoVarCount();
   const pCount = TextDrawManager.getPlayerNoVarCount();
