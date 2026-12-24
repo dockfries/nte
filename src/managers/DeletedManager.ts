@@ -3,9 +3,10 @@ import type { TextDrawData } from "../types";
 import { TextDrawManager } from "./TextDrawManager";
 import { HudManager } from "./HudManager";
 import * as DB from "../services/DatabaseService";
-import { msgInfo } from "../utils/helpers";
+import { msgError, msgInfo } from "../utils/helpers";
 import { $t } from "../i18n";
 import { getPlayerLocale } from "../features/spawn";
+import { CONFIG } from "../constants/config";
 
 export class DeletedManager {
   static add(id: number) {
@@ -17,6 +18,10 @@ export class DeletedManager {
   static restoreOne(player: Player, deletedId: number) {
     const row = DB.getDeletedItem(deletedId);
     if (!row) return;
+    if (TextDrawManager.count >= CONFIG.MAX_TEXTDRAWS) {
+      msgError(player, $t("editor.textdraw_limit", null, getPlayerLocale(player)));
+      return;
+    }
 
     const td: TextDrawData = {
       id: 0,
@@ -56,6 +61,10 @@ export class DeletedManager {
 
   static restoreAll(player: Player) {
     const all = DB.getAllDeleted();
+    if (TextDrawManager.count + all.length > CONFIG.MAX_TEXTDRAWS) {
+      msgError(player, $t("editor.textdraw_limit", null, getPlayerLocale(player)));
+      return;
+    }
     let count = 0;
 
     for (const row of all) {

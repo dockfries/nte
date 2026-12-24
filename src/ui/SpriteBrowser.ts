@@ -8,7 +8,7 @@ import {
 import type { Player } from "@infernus/core";
 import { TextDrawManager } from "../managers/TextDrawManager";
 import { HudManager } from "../managers/HudManager";
-import { maxPage, pagePos1, pagePos2, pageIndexArray } from "../utils/helpers";
+import { maxPage, msgError, pagePos1, pagePos2, pageIndexArray } from "../utils/helpers";
 import { getSpriteLibs, type SpriteLib } from "../constants/sprites";
 import { COLORS } from "../constants/colors";
 import { $t } from "../i18n";
@@ -560,7 +560,11 @@ function handleClick({
         // ensures the HUD rebuild in SpriteClose reflects the new selection.
         cachedSelection = spriteLibItems[index];
         _player.selectTextDraw(COLORS.MOUSE_DEFAULT);
-        TextDrawManager.createSprite(cachedSelection);
+        if (TextDrawManager.createSprite(cachedSelection) < 0) {
+          msgError(_player, $t("editor.textdraw_limit", null, browserLocale));
+          SpriteClose();
+          return;
+        }
         SpriteClose();
       }
       return;

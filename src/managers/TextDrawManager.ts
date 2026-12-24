@@ -2,6 +2,7 @@ import { TextDraw, TextDrawFontsEnum } from "@infernus/core";
 import type { TextDrawData } from "../types";
 import * as DB from "../services/DatabaseService";
 import { COLORS } from "../constants/colors";
+import { CONFIG } from "../constants/config";
 import { ProjectManager } from "./ProjectManager";
 
 export class TextDrawManager {
@@ -49,6 +50,7 @@ export class TextDrawManager {
   }
 
   static allocId(): number {
+    if (TextDrawManager._data.size >= CONFIG.MAX_TEXTDRAWS) return -1;
     // PAWN: Iter_Free(Text_List) — reuse the smallest free slot
     let id = 0;
     while (TextDrawManager._data.has(id)) id++;
@@ -181,6 +183,7 @@ export class TextDrawManager {
 
   static createDefault(): number {
     const id = TextDrawManager.allocId();
+    if (id < 0) return -1;
     const data = TextDrawManager.defaultData(id);
     TextDrawManager._data.set(id, data);
     TextDrawManager._selectedId = id;
@@ -191,6 +194,7 @@ export class TextDrawManager {
 
   static createSprite(spriteName: string): number {
     const id = TextDrawManager.allocId();
+    if (id < 0) return -1;
     const data = TextDrawManager.defaultData(id);
     data.string = spriteName;
     data.pos = [250.0, 150.0];
@@ -210,6 +214,7 @@ export class TextDrawManager {
 
   static createPreview(): number {
     const id = TextDrawManager.allocId();
+    if (id < 0) return -1;
     const data = TextDrawManager.defaultData(id);
     data.string = "_";
     data.pos = [250.0, 150.0];
@@ -232,6 +237,7 @@ export class TextDrawManager {
     const src = TextDrawManager._data.get(id);
     if (!src) return -1;
     const newId = TextDrawManager.allocId();
+    if (newId < 0) return -1;
     // PAWN: gTextdraws[id] = gTextdraws[src]; — fully preserves varName
     const data = { ...src, id: newId, group: 0 };
     TextDrawManager._data.set(newId, data);

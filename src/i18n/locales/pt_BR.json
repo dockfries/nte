@@ -1,7 +1,7 @@
 {
   "editor": {
     "lang_selection": "Seu idioma está configurado para o Português.",
-    "shortcuts": "Uso:   [Teclas de seta],   [Tecla ESPAÇO],   [Tecla N],   [Tecla ENTER]"
+    "textdraw_limit": "Limite de TextDraw atingido."
   },
   "work_env": {
     "title": "O que você prefere?",
@@ -57,8 +57,7 @@
     "error_2": "O nome do projeto é muito longo.",
     "error_3": "Há caracteres inválidos no nome do projeto.",
     "error_4": "Já existe um projeto com esse nome.",
-    "error_5": "Para criar um novo projeto, feche o projeto existente.",
-    "info_1": "Projeto \"%s\" {FFFFFF}criado."
+    "error_5": "Para criar um novo projeto, feche o projeto existente."
   },
   "projects": {
     "title": "Projetos [%s / %s]",
@@ -76,14 +75,11 @@
     "btn_1": "Escolher",
     "btn_2": "Voltar",
     "error_1": "Este projeto já está carregado.",
-    "error_2": "Para carregar um novo projeto, feche o projeto existente.",
-    "error_3": "O projeto não pode ser carregado porque o arquivo de banco de dados não foi encontrado.",
     "info": "Projeto \"%s\" {FFFFFF}carregado. [TDs Globais: %s, TDs de Jogador: %s, Total: %s]",
     "warn_title": "Excluir projeto",
     "warn_content": "{FFFFFF}Tem certeza de que deseja excluir o projeto?",
     "warn_btn1": "Sim",
     "warn_btn2": "Não",
-    "warn_info": "Projeto \"%s\" excluído.",
     "warn_error": "Você precisa fechar o projeto primeiro"
   },
   "import": {
@@ -109,10 +105,6 @@
     "error2": "Você deve criar ou carregar um projeto para o processo de exportação.",
     "info": "Projeto \"%s.txt\" exportado. [TDs Globais: %s, TDs de Jogador: %s, Total: %s]"
   },
-  "close_project": {
-    "error": "Para fechar um projeto, você deve ter um carregado.",
-    "info": "O projeto %s foi fechado com sucesso."
-  },
   "settings": {
     "title": "Configurações",
     "header_1": "#",
@@ -131,7 +123,8 @@
     "info": "Tempo de jogo definido para %s:00."
   },
   "hud_position": {
-    "info": "Posição do HUD alterada com sucesso."
+    "info": "Posição do HUD alterada com sucesso.",
+    "content": "CIMA/BAIXO: mover HUD. ENTER: salvar."
   },
   "var_global": {
     "title": "Nome padrão da variável",
@@ -144,10 +137,8 @@
   },
   "new_textdraw": {
     "title": "Novo",
-    "content": "Visualizar Modelos (objeto, veículo, skin)",
     "btn1": "Criar",
     "btn2": "Fechar",
-    "new_textdraw": "Novo textdraw",
     "content_1": "TextDraw Normal",
     "content_2": "Sprite",
     "content_3": "Modelos de Pré-Visualização"
@@ -187,7 +178,7 @@
     "btn1": "Alterar",
     "btn2": "Fechar",
     "error": "Número do índice incorreto.",
-    "info": "O número do índice do textdraw foi alterado. Novo número do índice: %s"
+    "info": "Índices trocados: %s <-> %s."
   },
   "var_name": {
     "title": "Editar Nome da Variável",
@@ -206,29 +197,8 @@
     "btn_1": "Escolher",
     "btn_2": "Fechar"
   },
-  "copy": {
-    "info": "TextDraw copiado e selecionado. Índice: %s"
-  },
-  "delete": {
-    "info": "TextDraw excluído. Índice: %s"
-  },
   "size": {
-    "title": "Edição Manual",
-    "content_1": "{FFFFFF}Digite os novos valores que deseja usar.",
-    "content_2": "{70a1ff}Exemplo:",
-    "content_3": "{ffffff}10 20  ou  10.0 20.0",
-    "content_4": "{70a1ff}Valores atuais:",
-    "content_5": "{eccc68}X: {FFFFFF}%s",
-    "content_6": "{eccc68}Y: {FFFFFF}%s",
-    "content_7": "{70a1ff}Apenas para o valor X:",
-    "content_8": "{ffffff}valor 0",
-    "content_9": "{70a1ff}Apenas para o valor Y:",
-    "content_10": "{ffffff}valor 0",
-    "content_11": "{FFFFFF}Digite {ff7f50}0 0 {FFFFFF} para remover a função de tamanho do texto.",
-    "btn_1": "Atualizar",
-    "btn_2": "Fechar",
-    "error_1": "Você inseriu um valor incorreto.",
-    "info_1": "Os valores foram atualizados."
+    "title": "Edição Manual"
   },
   "text": {
     "title": "Texto",
@@ -238,15 +208,6 @@
     "btn2": "Fechar",
     "error": "Você deve especificar um texto.",
     "info": "O texto foi alterado."
-  },
-  "outline_shadow": {
-    "title": "Edição Manual",
-    "content_1": "{f9ca24}Valor atual: {FFFFFF}%s",
-    "content_2": "{FFFFFF}Digite o valor que deseja usar. Digite {f9ca24}0 {FFFFFF} para remover.",
-    "btn_1": "Definir",
-    "btn_2": "Fechar",
-    "error": "Você inseriu um valor incorreto.",
-    "info_1": "Valor atualizado."
   },
   "color": {
     "title": "Cores",
@@ -273,7 +234,6 @@
     "content_3": "{FFFFFF}66 135 245",
     "content_4": "{FFFFFF}66, 135, 245",
     "content_5": "{FFFFFF}rgb(66, 135, 245)",
-    "content_6": "{FFFFFF}rgb(66, 135, 245);",
     "btn_1": "Alterar",
     "btn_2": "Voltar",
     "error": "O código RGB inserido está incorreto."
@@ -293,31 +253,13 @@
   "preview_models": {
     "btn_1": "Escolher",
     "btn_2": "Fechar",
-    "error": "Você inseriu um valor incorreto.",
-    "info_1": "Os valores foram atualizados."
-  },
-  "preview_models_manual": {
-    "title": "Edição Manual",
-    "content_1": "{FFFFFF}Digite o valor que deseja usar.",
-    "content_2": "{badc58}Seu valor atual é: {FFFFFF}%s",
-    "content_3": "{badc58}Seu valor atual é: {FFFFFF}%s",
-    "btn_3": "Atualizar",
-    "btn_4": "Fechar"
-  },
-  "undo_redo": {
-    "title": "Desfazer e Refazer",
-    "content_1": "Escolha o índice que deseja mostrar. O índice pode ser de {ff7979}1 {ffffff}a {ff7979}#%d",
-    "btn_1": "Mostrar",
-    "btn_2": "Fechar",
-    "error": "Você inseriu um valor incorreto."
-  },
-  "undo_redo_confirm": {
-    "title": "Confirmar Alterações",
-    "content_1": "{FFFFFF}Você tem certeza de que deseja confirmar as alterações?",
-    "btn_1": "Sim",
-    "btn_2": "Não",
-    "info_1": "As alterações foram salvas.",
-    "info_2": "Nenhuma alteração foi feita."
+    "model_id": "ID do modelo",
+    "rot_x": "X",
+    "rot_y": "Y",
+    "rot_z": "Z",
+    "zoom": "Zoom",
+    "veh_col_1": "Cor do veículo 1",
+    "veh_col_2": "Cor do veículo 2"
   },
   "deleted": {
     "title": "TextDraws Excluídos [%s / %s]",
@@ -331,7 +273,6 @@
     "btn1": "Restaurar",
     "btn2": "Voltar",
     "error": "Nenhum textdraw excluído encontrado.",
-    "info": "O textdraw foi restaurado. Novo número do índice: %s",
     "restored": "TextDraw restored. New index: %s",
     "restored_all": "All data restored. Total: %s"
   },
@@ -347,8 +288,7 @@
     "title": "Restaurar todos os dados",
     "content_1": "{FFFFFF}Você tem certeza de que deseja restaurar todos os dados?",
     "btn1": "Sim",
-    "btn2": "Não",
-    "info": "Todos os dados foram restaurados. Total de dados: %s"
+    "btn2": "Não"
   },
   "grouping": {
     "error": "Crie um textdraw para usar este recurso.",
@@ -427,7 +367,10 @@
     "info_15": "Cor alterada de todos os textdraws agrupados.",
     "info_16": "Valor da caixa alterado de todos os textdraws agrupados.",
     "info_17": "Valor selecionável alterado de todos os textdraws agrupados.",
-    "info_18": "Valor Global / Jogador alterado de todos os textdraws agrupados."
+    "info_18": "Valor Global / Jogador alterado de todos os textdraws agrupados.",
+    "btn_confirm": "Confirmar",
+    "btn_cancel": "Cancelar",
+    "info_8_confirm": "Tem certeza de que deseja excluir %s textdraws agrupados?"
   },
   "color_mode": {
     "1": "Cor do texto",
@@ -472,7 +415,6 @@
     "index": "Index: %s",
     "no_undo": "No undo data.",
     "no_grouped": "No grouped items.",
-    "group_saved": "Group changes saved.",
     "confirm_title": "Confirm",
     "confirm_info": "Apply changes?",
     "confirm_yes": "Yes",
@@ -499,5 +441,32 @@
   "sprite": {
     "title": "Sprite Browser",
     "title_lib": "Sprite Browser :: %s"
+  },
+  "td_type": {
+    "global": "Global",
+    "player": "Jogador"
+  },
+  "group_text": {
+    "title": "Alterar texto",
+    "content": "{FFFFFF}Digite o novo texto dos itens agrupados.",
+    "btn1": "Alterar",
+    "btn2": "Voltar",
+    "error": "O texto não pode estar vazio."
+  },
+  "group_outline": {
+    "title": "Contorno",
+    "content": "{FFFFFF}Digite o valor de contorno que deseja usar.",
+    "btn1": "Alterar",
+    "btn2": "Voltar",
+    "info": "O valor de contorno dos textdraws agrupados está definido como %s.",
+    "error": "Você inseriu um valor incorreto."
+  },
+  "group_shadow": {
+    "title": "Sombra",
+    "content": "{FFFFFF}Digite o valor de sombra que deseja usar.",
+    "btn1": "Alterar",
+    "btn2": "Voltar",
+    "info": "O valor de sombra dos textdraws agrupados está definido como %s.",
+    "error": "Você inseriu um valor incorreto."
   }
 }

@@ -436,8 +436,14 @@ function importFile(player: Player, filePath: string): number {
   let mod = IMPORT_NONE;
   let g = 0;
   let p = 0;
+  const locale = getPlayerLocale(player);
 
   for (let raw of lines) {
+    if (TextDrawManager.count >= CONFIG.MAX_TEXTDRAWS) {
+      msgError(player, $t("import.error_4", null, locale));
+      break;
+    }
+
     // Strip trailing newline/carriage return
     raw = raw.replace(/[\r\n]+$/, "");
 

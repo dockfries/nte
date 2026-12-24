@@ -3,18 +3,25 @@ import { TextDrawManager } from "../managers/TextDrawManager";
 import { HudManager } from "../managers/HudManager";
 import { UndoRedoManager } from "../managers/UndoRedoManager";
 import { DeletedManager } from "../managers/DeletedManager";
-import { msgInfo } from "../utils/helpers";
+import { msgError, msgInfo } from "../utils/helpers";
 import { $t } from "../i18n";
+import { getPlayerLocale } from "./spawn";
 
 export function copyTD(player: Player) {
   if (TextDrawManager.selectedId < 0) return;
+  const locale = getPlayerLocale(player);
   const newId = TextDrawManager.copy(TextDrawManager.selectedId);
+  if (newId < 0) {
+    msgError(player, $t("editor.textdraw_limit", null, locale));
+    return;
+  }
   TextDrawManager.selectedId = newId;
-  msgInfo(player, $t("td_info.copy", [String(newId)]));
+  msgInfo(player, $t("td_info.copy", [String(newId)], locale));
 }
 
 export function deleteTD(player: Player) {
   if (TextDrawManager.selectedId < 0) return;
+  const locale = getPlayerLocale(player);
   const id = TextDrawManager.selectedId;
   // PAWN: reset group before deleting
   TextDrawManager.updateProperty(id, (td) => {
@@ -24,7 +31,7 @@ export function deleteTD(player: Player) {
   UndoRedoManager.deleteForTextDraw(id);
   TextDrawManager.delete(id);
   HudManager.rebuild(true);
-  msgInfo(player, $t("td_info.delete", [String(id)]));
+  msgInfo(player, $t("td_info.delete", [String(id)], locale));
 }
 
 export function cycleFont(_player: Player) {

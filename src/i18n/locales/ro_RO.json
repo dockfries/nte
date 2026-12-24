@@ -1,7 +1,7 @@
 {
   "editor": {
     "lang_selection": "Limba dvs. este setata la Romana.",
-    "shortcuts": "Utilizare: [Taste sageti], [Tasta spatiu], [Tasta N], [Tasta Enter]"
+    "textdraw_limit": "Limita TextDraw a fost atinsă."
   },
   "work_env": {
     "title": "In ce mediu ti-ar placea sa lucrezi?",
@@ -57,8 +57,7 @@
     "error_2": "Numele proiectului este prea lung.",
     "error_3": "Numele proiectului contine caractere nevalide.",
     "error_4": "Un astfel de proiect exista deja.",
-    "error_5": "Inchideti proiectul existent pentru a crea un proiect nou.",
-    "info_1": "Proiectul „%s” {FFFFFF} a fost creat cu succes."
+    "error_5": "Inchideti proiectul existent pentru a crea un proiect nou."
   },
   "projects": {
     "title": "Lista de proiecte [%s / %s]",
@@ -76,14 +75,11 @@
     "btn_1": "Selectati",
     "btn_2": "Inapoi",
     "error_1": "Ati Incarcat deja acest proiect.",
-    "error_2": "Pentru a Incarca acest proiect, Inchideti proiectul curent.",
-    "error_3": "Proiectul nu poate fi Incarcat deoarece fisierul bazei de date nu poate fi gasit.",
     "info": "Proiectul „%s” {FFFFFF} a fost Incarcat cu succes. [Global: %s, Jucator: %s, Total: %s]",
     "warn_title": "sterge proiectul",
     "warn_content": "{FFFFFF}Sunteti sigur ca doriti sa stergeti proiectul?",
     "warn_btn1": "Da",
     "warn_btn2": "Nu",
-    "warn_info": "S-a sters proiectul numit „%s”.",
     "warn_error": "Ati Incarcat acest proiect, mai Intai Inchideti proiectul pentru a-l sterge."
   },
   "import": {
@@ -109,10 +105,6 @@
     "error2": "Pentru export, trebuie sa creati sau sa Incarcati un proiect.",
     "info": "Exportul proiectului este salvat ca „%s.txt”. [Global: %s, Jucator: %s, Total: %s]"
   },
-  "close_project": {
-    "error": "Pentru a Inchide proiectul trebuie sa creati sau sa Incarcati un proiect.",
-    "info": "Proiectul %s a fost Inchis cu succes."
-  },
   "settings": {
     "title": "Setari",
     "header_1": "#",
@@ -131,7 +123,8 @@
     "info": "Ceasul jocului este setat la %s:00."
   },
   "hud_position": {
-    "info": "Locatia HUDului a fost schimbata cu succes."
+    "info": "Locatia HUDului a fost schimbata cu succes.",
+    "content": "SUS/JOS: mută HUD-ul. ENTER: salvează."
   },
   "var_global": {
     "title": "Nume implicit al variabilei",
@@ -144,10 +137,8 @@
   },
   "new_textdraw": {
     "title": "Nou",
-    "content": "Previzualizare modele (obiect, vehicul, aspect)",
     "btn1": "Creeaza",
     "btn2": "Inchide",
-    "new_textdraw": "TextDraw nou",
     "content_1": "TextDraw normal",
     "content_2": "Sprite",
     "content_3": "Previzualizare modele"
@@ -187,7 +178,7 @@
     "btn1": "Change",
     "btn2": "Close",
     "error": "Index number is incorrect.",
-    "info": "The index number of the textdraw has been changed. New index number: %s"
+    "info": "Indexuri schimbate: %s <-> %s."
   },
   "var_name": {
     "title": "Editati numele variabilei",
@@ -206,29 +197,8 @@
     "btn_1": "Selectati",
     "btn_2": "Inchide"
   },
-  "copy": {
-    "info": "TextDraw copiat si selectat. Index: %s"
-  },
-  "delete": {
-    "info": "TextDraw a fost sters. Index: %s"
-  },
   "size": {
-    "title": "Editare manuala",
-    "content_1": "{FFFFFF}Introduceti noile valori pe care doriti sa le utilizati.",
-    "content_2": "{70a1ff}Exemplu:",
-    "content_3": "{ffffff}10 20 sau 10,0 20,0",
-    "content_4": "{70a1ff}Valorile dvs. actuale:",
-    "content_5": "{eccc68}X: {FFFFFF}%s",
-    "content_6": "{eccc68}Y: {FFFFFF}%s",
-    "content_7": "{70a1ff}Numai pentru valoarea X:",
-    "content_8": "{ffffff}valoare 0",
-    "content_9": "{70a1ff}Numai pentru valoarea Y:",
-    "content_10": "{ffffff}0 valoare",
-    "content_11": "{FFFFFF}Introdu {ff7f50}0 0 {FFFFFF} pentru a elimina proprietatea textsize.",
-    "btn_1": "Actualizati",
-    "btn_2": "Inchide",
-    "error_1": "Ati introdus o valoare incorecta.",
-    "info_1": "Valori actualizate."
+    "title": "Editare manuala"
   },
   "text": {
     "title": "Text",
@@ -238,15 +208,6 @@
     "btn2": "Inchide",
     "error": "Ai lasat caseta goala.",
     "info": "Textul a fost schimbat."
-  },
-  "outline_shadow": {
-    "title": "Reglaj manual",
-    "content_1": "{f9ca24}Valoarea dvs. curenta: {FFFFFF}%s",
-    "content_2": "{FFFFFF}Introduceti valoarea pe care doriti sa o utilizati. Tastati {f9ca24}0 {FFFFFF} pentru a elimina.",
-    "btn_1": "Ajustare",
-    "btn_2": "Inchide",
-    "error": "Ati introdus o valoare incorecta.",
-    "info_1": "Valoare actualizata."
   },
   "color": {
     "title": "Renkler",
@@ -273,7 +234,6 @@
     "content_3": "{FFFFFF}66 135 245",
     "content_4": "{FFFFFF}66, 135, 245",
     "content_5": "{FFFFFF}rgb(66, 135, 245)",
-    "content_6": "{FFFFFF}rgb(66, 135, 245);",
     "btn_1": "Schimbare",
     "btn_2": "Inapoi",
     "error": "Ati introdus un cod rgb gresit."
@@ -293,31 +253,13 @@
   "preview_models": {
     "btn_1": "Selectati",
     "btn_2": "Inchide",
-    "error": "Ati introdus o valoare incorecta.",
-    "info_1": "Valori actualizate."
-  },
-  "preview_models_manual": {
-    "title": "Reglaj manual",
-    "content_1": "{FFFFFF}Introduceti valoarea pe care doriti sa o utilizati.",
-    "content_2": "{badc58}Valoarea dvs. actuala: {FFFFFF}%s",
-    "content_3": "{badc58}Valoarea dvs. actuala: {FFFFFF}%s",
-    "btn_3": "Actualizati",
-    "btn_4": "Inchide"
-  },
-  "undo_redo": {
-    "title": "Anulati si Redirectionati",
-    "content_1": "{FFFFFF}Modificarea textdraw pe care doriti sa o vedeti poate fi de la {ff7979}1 {FFFFFF} la {ff7979}%s {FFFFFF}.",
-    "btn_1": "Arata",
-    "btn_2": "Inchide",
-    "error": "Ati introdus o valoare incorecta."
-  },
-  "undo_redo_confirm": {
-    "title": "Confirmati modificarile",
-    "content_1": "{FFFFFF}Aprobati schimbarea pe care ati facut-o?",
-    "btn_1": "Da",
-    "btn_2": "Nu",
-    "info_1": "Schimbarile au fost salvate.",
-    "info_2": "Nu au fost facute modificari."
+    "model_id": "ID model",
+    "rot_x": "X",
+    "rot_y": "Y",
+    "rot_z": "Z",
+    "zoom": "Zoom",
+    "veh_col_1": "Culoare vehicul 1",
+    "veh_col_2": "Culoare vehicul 2"
   },
   "deleted": {
     "title": "TextDrawuri sterse [%s / %s]",
@@ -331,7 +273,6 @@
     "btn1": "ReIncarcati",
     "btn2": "Inapoi",
     "error": "Un textdraw sters nu a fost gasit.",
-    "info": "TextDraw a fost restaurat. Noul numar de index: %s",
     "restored": "TextDraw restored. New index: %s",
     "restored_all": "All data restored. Total: %s"
   },
@@ -347,8 +288,7 @@
     "title": "Restaurati toate datele",
     "content_1": "{FFFFFF}Sigur doriti sa restaurati toate datele?",
     "btn1": "Da",
-    "btn2": "Nu",
-    "info": "Toate datele au fost restaurate. Date totale: %s"
+    "btn2": "Nu"
   },
   "grouping": {
     "error": "Creati un textdraw pentru a utiliza aceasta functie.",
@@ -427,7 +367,10 @@
     "info_15": "S-au schimbat culorile articolelor grupate.",
     "info_16": "S-a actualizat valoarea casetei articolelor grupate.",
     "info_17": "Valoarea selectabila actualizata a articolelor grupate.",
-    "info_18": "Valoarea globala/player actualizata a articolelor grupate."
+    "info_18": "Valoarea globala/player actualizata a articolelor grupate.",
+    "btn_confirm": "Confirmă",
+    "btn_cancel": "Anulează",
+    "info_8_confirm": "Sigur doriți să ștergeți %s textdraw-uri grupate?"
   },
   "color_mode": {
     "1": "Culoare normala",
@@ -495,7 +438,6 @@
     "index": "Index: %s",
     "no_undo": "No undo data.",
     "no_grouped": "No grouped items.",
-    "group_saved": "Group changes saved.",
     "confirm_title": "Confirm",
     "confirm_info": "Apply changes?",
     "confirm_yes": "Yes",
@@ -522,5 +464,9 @@
   "sprite": {
     "title": "Sprite Browser",
     "title_lib": "Sprite Browser :: %s"
+  },
+  "td_type": {
+    "global": "Global",
+    "player": "Jucător"
   }
 }

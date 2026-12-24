@@ -1,7 +1,7 @@
 {
   "editor": {
     "lang_selection": "Vas jezik je postavljen na srpski.",
-    "shortcuts": "Upotreba:   [Strelice],   [SPACE taster],   [N taster],   [ENTER taster]"
+    "textdraw_limit": "Dostignut je limit TextDraw-ova."
   },
   "work_env": {
     "title": "sta preferiras?",
@@ -57,8 +57,7 @@
     "error_2": "Naziv projekta je predugacak.",
     "error_3": "U nazivu projekta postoje nevazeci karakteri.",
     "error_4": "Projekat sa tim imenom vec postoji.",
-    "error_5": "Da biste kreirali novi projekat, zatvorite postojeci projekat.",
-    "info_1": "Projekat \"%s\" {FFFFFF}je kreiran."
+    "error_5": "Da biste kreirali novi projekat, zatvorite postojeci projekat."
   },
   "projects": {
     "title": "Projekti [%s / %s]",
@@ -76,14 +75,11 @@
     "btn_1": "Izaberi",
     "btn_2": "Nazad",
     "error_1": "Ovaj projekat je vec ucitan.",
-    "error_2": "Da biste ucitali novi projekat, zatvorite postojeci projekat.",
-    "error_3": "Projekat ne moze da se ucita jer fajl baze podataka nije pronadjen.",
     "info": "Projekat \"%s\" {FFFFFF}je ucitan. [Globalni TD-ovi: %s, Igracki TD-ovi: %s, Ukupno: %s]",
     "warn_title": "Obrisi projekat",
     "warn_content": "{FFFFFF}Da li ste sigurni da zelite da obrisete projekat?",
     "warn_btn1": "Da",
     "warn_btn2": "Ne",
-    "warn_info": "Projekat \"%s\" je obrisan.",
     "warn_error": "Prvo morate zatvoriti projekat."
   },
   "import": {
@@ -109,10 +105,6 @@
     "error2": "Morate kreirati ili ucitati projekat za proces izvoza.",
     "info": "Projekat \"%s.txt\" je izvezen. [Globalni TD-ovi: %s, Igracki TD-ovi: %s, Ukupno: %s]"
   },
-  "close_project": {
-    "error": "Da biste zatvorili projekat, morate imati jedan ucitan.",
-    "info": "Projekat %s je uspesno zatvoren."
-  },
   "settings": {
     "title": "Podesavanja",
     "header_1": "#",
@@ -131,7 +123,8 @@
     "info": "Vreme u igri je postavljeno na %s:00."
   },
   "hud_position": {
-    "info": "HUD pozicija je uspesno promenjena."
+    "info": "HUD pozicija je uspesno promenjena.",
+    "content": "GORE/DOLE: pomeri HUD. ENTER: sačuvaj."
   },
   "var_global": {
     "title": "Podrazumevano ime promenljive",
@@ -144,10 +137,8 @@
   },
   "new_textdraw": {
     "title": "Novi",
-    "content": "Pregled modela (objekat, vozilo, skin)",
     "btn1": "Kreiraj",
     "btn2": "Zatvori",
-    "new_textdraw": "Novi textdraw",
     "content_1": "Normalan TextDraw",
     "content_2": "Sprite",
     "content_3": "Pregled modela"
@@ -187,7 +178,7 @@
     "btn1": "Promeni",
     "btn2": "Zatvori",
     "error": "Broj indeksa je netacan.",
-    "info": "Broj indeksa textdraw-a je promenjen. Novi broj indeksa: %s"
+    "info": "Zamenjeni indeksi: %s <-> %s."
   },
   "var_name": {
     "title": "Izmeni ime promenljive",
@@ -206,29 +197,8 @@
     "btn_1": "Izaberi",
     "btn_2": "Zatvori"
   },
-  "copy": {
-    "info": "TextDraw kopiran i izabran. Indeks: %s"
-  },
-  "delete": {
-    "info": "TextDraw obrisan. Indeks: %s"
-  },
   "size": {
-    "title": "Rucno uredjivanje",
-    "content_1": "{FFFFFF}Unesite nove vrednosti koje zelite da koristite.",
-    "content_2": "{70a1ff}Primer:",
-    "content_3": "{ffffff}10 20  ili  10.0 20.0",
-    "content_4": "{70a1ff}Trenutne vrednosti:",
-    "content_5": "{eccc68}X: {FFFFFF}%s",
-    "content_6": "{eccc68}Y: {FFFFFF}%s",
-    "content_7": "{70a1ff}Za vrednost X samo:",
-    "content_8": "{ffffff}vrednost 0",
-    "content_9": "{70a1ff}Za vrednost Y samo:",
-    "content_10": "{ffffff}vrednost 0",
-    "content_11": "{FFFFFF}Unesite {ff7f50}0 0 {FFFFFF} za uklanjanje karakteristike textsize.",
-    "btn_1": "Azuriraj",
-    "btn_2": "Zatvori",
-    "error_1": "Uneli ste netacnu vrednost.",
-    "info_1": "Vrednosti su azurirane."
+    "title": "Rucno uredjivanje"
   },
   "text": {
     "title": "Tekst",
@@ -238,15 +208,6 @@
     "btn2": "Zatvori",
     "error": "Morate navesti tekst.",
     "info": "Tekst je promenjen."
-  },
-  "outline_shadow": {
-    "title": "Rucno uredjivanje",
-    "content_1": "{f9ca24}Trenutna vrednost: {FFFFFF}%s",
-    "content_2": "{FFFFFF}Unesite vrednost koju zelite da koristite. Unesite {f9ca24}0 {FFFFFF} za uklanjanje.",
-    "btn_1": "Postavi",
-    "btn_2": "Zatvori",
-    "error": "Uneli ste netacnu vrednost.",
-    "info_1": "Vrednost je azurirana."
   },
   "color": {
     "title": "Boje",
@@ -273,7 +234,6 @@
     "content_3": "{FFFFFF}66 135 245",
     "content_4": "{FFFFFF}66, 135, 245",
     "content_5": "{FFFFFF}rgb(66, 135, 245)",
-    "content_6": "{FFFFFF}rgb(66, 135, 245);",
     "btn_1": "Promeni",
     "btn_2": "Nazad",
     "error": "RGB kod koji ste uneli je netacan."
@@ -293,31 +253,13 @@
   "preview_models": {
     "btn_1": "Izaberi",
     "btn_2": "Zatvori",
-    "error": "Uneli ste netacnu vrednost.",
-    "info_1": "Vrednosti su azurirane."
-  },
-  "preview_models_manual": {
-    "title": "Rucno uredjivanje",
-    "content_1": "{FFFFFF}Unesite vrednost koju zelite da koristite.",
-    "content_2": "{badc58}Vasa trenutna vrednost je: {FFFFFF}%s",
-    "content_3": "{badc58}Vasa trenutna vrednost je: {FFFFFF}%s",
-    "btn_3": "Azuriraj",
-    "btn_4": "Zatvori"
-  },
-  "undo_redo": {
-    "title": "Ponisti i Ponovi",
-    "content_1": "Izaberite indeks koji zelite da prikazete. Indeks moze biti od {ff7979}1 {ffffff}do {ff7979}#%d",
-    "btn_1": "Prikazi",
-    "btn_2": "Zatvori",
-    "error": "Uneli ste netacnu vrednost."
-  },
-  "undo_redo_confirm": {
-    "title": "Potvrda promena",
-    "content_1": "{FFFFFF}Da li ste sigurni da zelite da potvrdite promene?",
-    "btn_1": "Da",
-    "btn_2": "Ne",
-    "info_1": "Promene su sacuvane.",
-    "info_2": "Nisu napravljene promene."
+    "model_id": "ID modela",
+    "rot_x": "X",
+    "rot_y": "Y",
+    "rot_z": "Z",
+    "zoom": "Zum",
+    "veh_col_1": "Boja vozila 1",
+    "veh_col_2": "Boja vozila 2"
   },
   "deleted": {
     "title": "Obrisani textdraw-ovi [%s / %s]",
@@ -331,7 +273,6 @@
     "btn1": "Vrati",
     "btn2": "Nazad",
     "error": "Nisu pronadjeni obrisani textdraw-ovi.",
-    "info": "TextDraw je vracen. Novi broj indeksa: %s",
     "restored": "TextDraw restored. New index: %s",
     "restored_all": "All data restored. Total: %s"
   },
@@ -347,8 +288,7 @@
     "title": "Vrati sve podatke",
     "content_1": "{FFFFFF}Da li ste sigurni da zelite da vratite sve podatke?",
     "btn1": "Da",
-    "btn2": "Ne",
-    "info": "Svi podaci su vraceni. Ukupan broj podataka: %s"
+    "btn2": "Ne"
   },
   "grouping": {
     "error": "Kreirajte textdraw da biste koristili ovu funkciju.",
@@ -427,7 +367,10 @@
     "info_15": "Promenjena boja svih grupisanih textdraw-ova.",
     "info_16": "Promenjena vrednost boxova svih grupisanih textdraw-ova.",
     "info_17": "Promenjena vrednost selektabilnosti svih grupisanih textdraw-ova.",
-    "info_18": "Promenjena vrednost Global / Igrac za sve grupisane textdraw-ove."
+    "info_18": "Promenjena vrednost Global / Igrac za sve grupisane textdraw-ove.",
+    "btn_confirm": "Potvrdi",
+    "btn_cancel": "Otkaži",
+    "info_8_confirm": "Da li ste sigurni da želite da obrišete %s grupisanih textdraw-ova?"
   },
   "color_mode": {
     "1": "Boja teksta",
@@ -495,7 +438,6 @@
     "index": "Index: %s",
     "no_undo": "No undo data.",
     "no_grouped": "No grouped items.",
-    "group_saved": "Group changes saved.",
     "confirm_title": "Confirm",
     "confirm_info": "Apply changes?",
     "confirm_yes": "Yes",
@@ -522,5 +464,9 @@
   "sprite": {
     "title": "Sprite Browser",
     "title_lib": "Sprite Browser :: %s"
+  },
+  "td_type": {
+    "global": "Globalno",
+    "player": "Igrač"
   }
 }

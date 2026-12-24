@@ -187,12 +187,22 @@ export async function showListAction(player: Player, id: number, page: number): 
         break;
       }
       case 3: {
+        if (TextDrawManager.count >= CONFIG.MAX_TEXTDRAWS) {
+          msgError(player, $t("editor.textdraw_limit", null, locale));
+          await showListMenu(player, page);
+          break;
+        }
         const newId = TextDrawManager.copy(id);
         msgInfo(player, $t("td_info.copy", [String(newId)], locale));
         await showListMenu(player, page);
         break;
       }
       case 4: {
+        if (TextDrawManager.count >= CONFIG.MAX_TEXTDRAWS) {
+          msgError(player, $t("editor.textdraw_limit", null, locale));
+          await showListMenu(player, page);
+          break;
+        }
         const newCloneId = TextDrawManager.copy(id);
         TextDrawManager.selectedId = newCloneId;
         HudManager.rebuild(true);
@@ -271,6 +281,11 @@ export async function showVarNameEdit(player: Player, id: number): Promise<void>
     if (!response) {
       // PAWN: return ListAction(playerid)
       await showListAction(player, id, getState(player).listPage ?? 1);
+      return;
+    }
+    if (inputText && inputText.length > CONFIG.MAX_GPLAYER_NAME) {
+      msgError(player, $t("var_name.error", null, locale));
+      await showVarNameEdit(player, id);
       return;
     }
 

@@ -330,7 +330,10 @@ export async function showNewMenu(player: Player): Promise<void> {
 
     switch (listItem) {
       case 0: {
-        TextDrawManager.createDefault();
+        if (TextDrawManager.createDefault() < 0) {
+          msgError(player, $t("editor.textdraw_limit", null, locale));
+          break;
+        }
         HudManager.rebuild(true);
         break;
       }
@@ -343,7 +346,10 @@ export async function showNewMenu(player: Player): Promise<void> {
         return;
       }
       case 2: {
-        TextDrawManager.createPreview();
+        if (TextDrawManager.createPreview() < 0) {
+          msgError(player, $t("editor.textdraw_limit", null, locale));
+          break;
+        }
         HudManager.rebuild(true);
         break;
       }
@@ -565,6 +571,11 @@ export async function showGroupingMenu(player: Player): Promise<void> {
           await showGroupingMenu(player);
           break;
         }
+        if (TextDrawManager.count + groupedIds.length > CONFIG.MAX_TEXTDRAWS) {
+          msgError(player, $t("editor.textdraw_limit", null, locale));
+          await showGroupingMenu(player);
+          break;
+        }
         for (const gid of groupedIds) {
           const newId = TextDrawManager.copy(gid);
           TextDrawManager.updateProperty(newId, (td) => {
@@ -578,6 +589,11 @@ export async function showGroupingMenu(player: Player): Promise<void> {
       case 12: {
         if (groupedIds.length === 0) {
           msgError(player, $t("grouping.error_1", null, locale));
+          await showGroupingMenu(player);
+          break;
+        }
+        if (TextDrawManager.count + groupedIds.length > CONFIG.MAX_TEXTDRAWS) {
+          msgError(player, $t("editor.textdraw_limit", null, locale));
           await showGroupingMenu(player);
           break;
         }

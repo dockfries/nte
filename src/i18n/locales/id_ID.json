@@ -1,7 +1,7 @@
 {
   "editor": {
     "lang_selection": "Kamu mengubah bahasa menjadi Indonesia.",
-    "shortcuts": "Pemakaian: [Tombol Panah], [Tombol Spasi], [Tombol N], [Tombol ENTER]"
+    "textdraw_limit": "Batas TextDraw tercapai."
   },
   "work_env": {
     "title": "Apa yang Anda sukai?",
@@ -57,8 +57,7 @@
     "error_2": "Nama proyek terlalu panjang.",
     "error_3": "Ada karakter yang tidak valid dalam nama proyek.",
     "error_4": "Sudah ada proyek dengan nama itu.",
-    "error_5": "Untuk membuat proyek baru, tutup proyek yang ada.",
-    "info_1": "Proyek \"%s\" {FFFFFF}dibuat."
+    "error_5": "Untuk membuat proyek baru, tutup proyek yang ada."
   },
   "projects": {
     "title": "Proyek [%s / %s]",
@@ -76,14 +75,11 @@
     "btn_1": "Pilih",
     "btn_2": "Kembali",
     "error_1": "Proyek ini sudah dimuat.",
-    "error_2": "Untuk memuat proyek baru tutup proyek yang ada.",
-    "error_3": "Proyek tidak dapat dimuat karena file database belum ditemukan.",
     "info": "Proyek \"%s\" {FFFFFF}dimuat. [TD Global: %s, TD Pemain: %s, Total: %s]",
     "warn_title": "Hapus proyek",
     "warn_content": "{FFFFFF}Yakin ingin menghapus proyek?",
     "warn_btn1": "Ya",
     "warn_btn2": "Tidak",
-    "warn_info": "Proyek \"%s\" dihapus.",
     "warn_error": "Anda harus menutup proyek terlebih dahulu."
   },
   "import": {
@@ -109,10 +105,6 @@
     "error2": "Anda harus membuat atau memuat proyek untuk proses ekspor.",
     "info": "Proyek \"%s.txt\" diekspor. [TD Global: %s, TD Pemain: %s, Total: %s]"
   },
-  "close_project": {
-    "error": "Untuk menutup proyek, Anda harus memuatnya.",
-    "info": "Proyek %s telah berhasil ditutup."
-  },
   "settings": {
     "title": "Pengaturan",
     "header_1": "#",
@@ -131,7 +123,8 @@
     "info": "Waktu dalam permainan diatur ke %s:00."
   },
   "hud_position": {
-    "info": "Posisi HUD berhasil diubah."
+    "info": "Posisi HUD berhasil diubah.",
+    "content": "ATAS/BAWAH: pindahkan HUD. ENTER: simpan."
   },
   "var_global": {
     "title": "Nama variabel default",
@@ -144,10 +137,8 @@
   },
   "new_textdraw": {
     "title": "Baru",
-    "content": "Model Pratinjau (objek, kendaraan, kulit)",
     "btn1": "Buat",
     "btn2": "Tutup",
-    "new_textdraw": "Gambar teks baru",
     "content_1": "Gambar Teks Normal",
     "content_2": "Sprite",
     "content_3": "Model Pratinjau"
@@ -187,7 +178,7 @@
     "btn1": "Ubah",
     "btn2": "Tutup",
     "error": "Nomor indeks salah.",
-    "info": "Nomor indeks gambar teks telah diubah. Nomor indeks baru: %s"
+    "info": "Indeks ditukar: %s <-> %s."
   },
   "var_name": {
     "title": "Edit nama variabel",
@@ -206,29 +197,8 @@
     "btn_1": "Pilih",
     "btn_2": "Tutup"
   },
-  "copy": {
-    "info": "Gambar teks disalin dan dipilih. Indeks: %s"
-  },
-  "delete": {
-    "info": "Gambar teks dihapus. Indeks: %s"
-  },
   "size": {
-    "title": "Pengeditan manual",
-    "content_1": "{FFFFFF}Masukkan nilai baru yang ingin Anda gunakan.",
-    "content_2": "{70a1ff}Contoh:",
-    "content_3": "{ffffff}10 20 atau 10,0 20,0",
-    "content_4": "{70a1ff}Nilai saat ini:",
-    "content_5": "{eccc68}X: {FFFFFF}%s",
-    "content_6": "{eccc68}Y: {FFFFFF}%s",
-    "content_7": "{70a1ff}Hanya untuk nilai X:",
-    "content_8": "{ffffff}nilai 0",
-    "content_9": "{70a1ff}Hanya untuk nilai y:",
-    "content_10": "{ffffff}0 nilai",
-    "content_11": "{FFFFFF}Masukkan {ff7f50}0 0 {FFFFFF} untuk menghapus fitur ukuran teks.",
-    "btn_1": "Perbarui",
-    "btn_2": "Tutup",
-    "error_1": "Anda memasukkan nilai yang salah.",
-    "info_1": "Nilai telah diperbarui."
+    "title": "Pengeditan manual"
   },
   "text": {
     "title": "Teks",
@@ -238,15 +208,6 @@
     "btn2": "Tutup",
     "error": "Anda harus menentukan teks.",
     "info": "Teks telah diubah."
-  },
-  "outline_shadow": {
-    "title": "Edit manual",
-    "content_1": "{f9ca24}Nilai saat ini: {FFFFFF}%s",
-    "content_2": "{FFFFFF}Masukkan nilai yang ingin Anda gunakan. Ketik {f9ca24}0 {FFFFFF} untuk menghapus.",
-    "btn_1": "Setel",
-    "btn_2": "Tutup",
-    "error": "Anda memasukkan nilai yang salah.",
-    "info_1": "Nilai diperbarui."
   },
   "color": {
     "title": "Warna",
@@ -273,7 +234,6 @@
     "content_3": "{FFFFFF}66 135 245",
     "content_4": "{FFFFFF}66, 135, 245",
     "content_5": "{FFFFFF}rgb(66, 135, 245)",
-    "content_6": "{FFFFFF}rgb(66, 135, 245);",
     "btn_1": "Ubah",
     "btn_2": "Kembali",
     "error": "Kode RGB yang Anda masukkan salah."
@@ -293,31 +253,13 @@
   "preview_models": {
     "btn_1": "Pilih",
     "btn_2": "Tutup",
-    "error": "Anda memasukkan nilai yang salah.",
-    "info_1": "Nilai telah diperbarui."
-  },
-  "preview_models_manual": {
-    "title": "Edit manual",
-    "content_1": "{FFFFFF}Masukkan nilai yang ingin Anda gunakan.",
-    "content_2": "{badc58}Nilai Anda saat ini adalah: {FFFFFF}%s",
-    "content_3": "{badc58}Nilai Anda saat ini adalah: {FFFFFF}%s",
-    "btn_3": "Perbarui",
-    "btn_4": "Tutup"
-  },
-  "undo_redo": {
-    "title": "Urungkan dan Ulangi",
-    "content_1": "Pilih indeks yang ingin Anda tampilkan. Indeks bisa dari {ff7979}1 {ffffff}sampai {ff7979}#%d",
-    "btn_1": "Tampilkan",
-    "btn_2": "Tutup",
-    "error": "Anda memasukkan nilai yang salah."
-  },
-  "undo_redo_confirm": {
-    "title": "Konfirmasi Perubahan",
-    "content_1": "{FFFFFF}Anda yakin ingin mengonfirmasi perubahan?",
-    "btn_1": "Ya",
-    "btn_2": "Tidak",
-    "info_1": "Perubahan telah disimpan.",
-    "info_2": "Tidak ada perubahan yang dibuat."
+    "model_id": "ID Model",
+    "rot_x": "X",
+    "rot_y": "Y",
+    "rot_z": "Z",
+    "zoom": "Zoom",
+    "veh_col_1": "Warna Kendaraan 1",
+    "veh_col_2": "Warna Kendaraan 2"
   },
   "deleted": {
     "title": "Gambar teks yang dihapus [%s / %s]",
@@ -331,7 +273,6 @@
     "btn1": "Pulihkan",
     "btn2": "Kembali",
     "error": "Tidak ditemukan gambar teks yang dihapus.",
-    "info": "TextDraw telah dipulihkan. Nomor indeks baru: %s",
     "restored": "TextDraw restored. New index: %s",
     "restored_all": "All data restored. Total: %s"
   },
@@ -347,8 +288,7 @@
     "title": "Pulihkan semua data",
     "content_1": "{FFFFFF}Yakin ingin memulihkan semua data?",
     "btn1": "Ya",
-    "btn2": "Tidak",
-    "info": "Semua data telah dipulihkan. Total data: %s"
+    "btn2": "Tidak"
   },
   "grouping": {
     "error": "Buat gambar teks untuk menggunakan fitur ini.",
@@ -427,7 +367,10 @@
     "info_15": "Mengubah warna semua gambar teks yang dikelompokkan.",
     "info_16": "Mengubah nilai kotak dari semua gambar teks yang dikelompokkan.",
     "info_17": "Mengubah nilai yang dapat dipilih dari semua gambar teks yang dikelompokkan.",
-    "info_18": "Mengubah nilai Global / Player dari semua textdraw yang dikelompokkan."
+    "info_18": "Mengubah nilai Global / Player dari semua textdraw yang dikelompokkan.",
+    "btn_confirm": "Konfirmasi",
+    "btn_cancel": "Batal",
+    "info_8_confirm": "Apakah Anda yakin ingin menghapus %s textdraw yang dikelompokkan?"
   },
   "color_mode": {
     "1": "Warna teks",
@@ -495,7 +438,6 @@
     "index": "Index: %s",
     "no_undo": "No undo data.",
     "no_grouped": "No grouped items.",
-    "group_saved": "Group changes saved.",
     "confirm_title": "Confirm",
     "confirm_info": "Apply changes?",
     "confirm_yes": "Yes",
@@ -522,5 +464,9 @@
   "sprite": {
     "title": "Sprite Browser",
     "title_lib": "Sprite Browser :: %s"
+  },
+  "td_type": {
+    "global": "Global",
+    "player": "Pemain"
   }
 }

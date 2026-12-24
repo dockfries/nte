@@ -1,7 +1,7 @@
 {
   "editor": {
     "lang_selection": "Ngon ngu duoc thiet lap thanh Tieng Viet",
-    "shortcuts": "Su dung:   [phim Mui ten],   [phim SPACE],   [phim N],   [phim ENTER]"
+    "textdraw_limit": "Đã đạt giới hạn TextDraw."
   },
   "work_env": {
     "title": "Ban thich cai nao hon?",
@@ -57,8 +57,7 @@
     "error_2": "Ten du an qua dai.",
     "error_3": "Co ky tu khong hop le trong ten du an.",
     "error_4": "Da co mot du an voi ten do.",
-    "error_5": "De tao mot du an moi, hay dong du an hien co.",
-    "info_1": "Du an \"%s\" {FFFFFF}da duoc tao."
+    "error_5": "De tao mot du an moi, hay dong du an hien co."
   },
   "projects": {
     "title": "Du an [%s / %s]",
@@ -76,14 +75,11 @@
     "btn_1": "Chon",
     "btn_2": "Quay lai",
     "error_1": "Du an nay da duoc tai.",
-    "error_2": "De tai mot du an moi, hay dong du an hien co.",
-    "error_3": "Khong the tai du an vi khong tim thay tep co so du lieu.",
     "info": "Du an \"%s\" {FFFFFF}da duoc tai. [Global TDs: %s, Player TDs: %s, Total: %s]",
     "warn_title": "Xoa du an",
     "warn_content": "{FFFFFF}Ban co chac chan muon xoa du an?",
     "warn_btn1": "Co",
     "warn_btn2": "Khong",
-    "warn_info": "Du an \"%s\" da duoc xoa.",
     "warn_error": "Ban can dong du an truoc."
   },
   "import": {
@@ -109,10 +105,6 @@
     "error2": "Ban phai tao hoac tai mot du an cho quy trinh xuat.",
     "info": "Du an \"%s.txt\" da duoc xuat. [Global TDs: %s, Player TDs: %s, Total: %s]"
   },
-  "close_project": {
-    "error": "De dong mot du an, ban phai tai mot du an.",
-    "info": "Du an %s da dong thanh cong."
-  },
   "settings": {
     "title": "Cai dat",
     "header_1": "#",
@@ -131,7 +123,8 @@
     "info": "Thoi gian trong tro choi duoc dat thanh %s:00."
   },
   "hud_position": {
-    "info": "Vi tri HUD da thay doi thanh cong."
+    "info": "Vi tri HUD da thay doi thanh cong.",
+    "content": "LÊN/XUỐNG: di chuyển HUD. ENTER: lưu."
   },
   "var_global": {
     "title": "Ten bien mac dinh",
@@ -144,10 +137,8 @@
   },
   "new_textdraw": {
     "title": "Moi",
-    "content": "Preview Models (object, vehicle, skin)",
     "btn1": "Tao",
     "btn2": "Dong",
-    "new_textdraw": "TextDraw moi",
     "content_1": "Normal TextDraw",
     "content_2": "Sprite",
     "content_3": "Preview Models"
@@ -187,7 +178,7 @@
     "btn1": "Thay doi",
     "btn2": "Dong",
     "error": "So thu tu khong chinh xac.",
-    "info": "So thu tu cua TextDraw da duoc thay doi. So thu tu moi la: %s"
+    "info": "Đã hoán đổi chỉ mục: %s <-> %s."
   },
   "var_name": {
     "title": "Chinh sua ten bien",
@@ -206,29 +197,8 @@
     "btn_1": "Chon",
     "btn_2": "Dong"
   },
-  "copy": {
-    "info": "TextDraw da sao chep va chon. Index: %s"
-  },
-  "delete": {
-    "info": "TextDraw da xoa. Index: %s"
-  },
   "size": {
-    "title": "Chinh sua thu cong",
-    "content_1": "{FFFFFF}Nhap cac gia tri moi ma ban muon su dung.",
-    "content_2": "{70a1ff}Vi du:",
-    "content_3": "{ffffff}10 20  hoac  10.0 20.0",
-    "content_4": "{70a1ff}Gia tri hien tai:",
-    "content_5": "{eccc68}X: {FFFFFF}%s",
-    "content_6": "{eccc68}Y: {FFFFFF}%s",
-    "content_7": "{70a1ff}Chi danh cho gia tri X:",
-    "content_8": "{ffffff}value 0",
-    "content_9": "{70a1ff}Chi danh cho gia tri y:",
-    "content_10": "{ffffff}0 value",
-    "content_11": "{FFFFFF}Nhap {ff7f50}0 0 {FFFFFF} de loai bo tinh textsize.",
-    "btn_1": "Cap nhat",
-    "btn_2": "Dong",
-    "error_1": "Ban da nhap mot gia tri khong chinh xac.",
-    "info_1": "Cac gia tri da duoc cap nhat."
+    "title": "Chinh sua thu cong"
   },
   "text": {
     "title": "Van ban",
@@ -238,15 +208,6 @@
     "btn2": "Dong",
     "error": "Ban phai chi dinh mot van ban.",
     "info": "Van ban da duoc thay doi."
-  },
-  "outline_shadow": {
-    "title": "Chinh sua thu cong",
-    "content_1": "{f9ca24}Gia tri hien tai: {FFFFFF}%s",
-    "content_2": "{FFFFFF}Nhap mot gia tri ma ban muon su dung. Nhap {f9ca24}0 {FFFFFF} de loai bo.",
-    "btn_1": "Thiet lap",
-    "btn_2": "Dong",
-    "error": "Ban da nhap mot gia tri khong chinh xac.",
-    "info_1": "Gia tri da duoc cap nhat."
   },
   "color": {
     "title": "Mau sac",
@@ -273,7 +234,6 @@
     "content_3": "{FFFFFF}66 135 245",
     "content_4": "{FFFFFF}66, 135, 245",
     "content_5": "{FFFFFF}rgb(66, 135, 245)",
-    "content_6": "{FFFFFF}rgb(66, 135, 245);",
     "btn_1": "Thay doi",
     "btn_2": "Quay lai",
     "error": "Ma RGB ban da nhap khong chinh xac."
@@ -293,31 +253,13 @@
   "preview_models": {
     "btn_1": "Chon",
     "btn_2": "Dong",
-    "error": "Ban da nhap mot gia tri khong chinh xac.",
-    "info_1": "Cac gia tri da duoc cap nhat."
-  },
-  "preview_models_manual": {
-    "title": "Chinh sua thu cong",
-    "content_1": "{FFFFFF}Nhap gia tri ban muon su dung.",
-    "content_2": "{badc58}Gia tri hien tai cua ban la: {FFFFFF}%s",
-    "content_3": "{badc58}Gia tri hien tai cua ban la: {FFFFFF}%s",
-    "btn_3": "Cap nhat",
-    "btn_4": "Dong"
-  },
-  "undo_redo": {
-    "title": "Hoan tac va lam lai",
-    "content_1": "Chon so thu tu ma ban muon hien thi. So thu tu chi tu {ff7979}1 {ffffff}den {ff7979}#%d",
-    "btn_1": "Hien",
-    "btn_2": "Dong",
-    "error": "Ban da nhap mot gia tri khong chinh xac."
-  },
-  "undo_redo_confirm": {
-    "title": "Xac nhan thay doi",
-    "content_1": "{FFFFFF}Ban co chac chan muon xac nhan cac thay doi?",
-    "btn_1": "Co",
-    "btn_2": "Khong",
-    "info_1": "Thay doi da duoc luu.",
-    "info_2": "Khong co thay doi nao duoc thuc hien."
+    "model_id": "ID mô hình",
+    "rot_x": "X",
+    "rot_y": "Y",
+    "rot_z": "Z",
+    "zoom": "Thu phóng",
+    "veh_col_1": "Màu xe 1",
+    "veh_col_2": "Màu xe 2"
   },
   "deleted": {
     "title": "Xoa textdraw [%s / %s]",
@@ -331,7 +273,6 @@
     "btn1": "Khoi phuc",
     "btn2": "Quay lai",
     "error": "Khong tim thay textdraw da xoa nao.",
-    "info": "TextDraw bi xoa da duoc khoi phuc. So thu tu moi: %s",
     "restored": "TextDraw restored. New index: %s",
     "restored_all": "All data restored. Total: %s"
   },
@@ -347,8 +288,7 @@
     "title": "Khoi phuc tat ca du lieu",
     "content_1": "{FFFFFF}Ban co chac chan muon khoi phuc tat ca du lieu?",
     "btn1": "Co",
-    "btn2": "Khong",
-    "info": "Tat ca du lieu da duoc khoi phuc. Tong du lieu: %s"
+    "btn2": "Khong"
   },
   "grouping": {
     "error": "Tao mot textdraw de su dung tinh nang nay.",
@@ -427,7 +367,10 @@
     "info_15": "Da thay doi mau cua tat ca cac TextDraw duoc nhom.",
     "info_16": "Da thay doi gia tri box cua tat ca cac TextDraw duoc nhom.",
     "info_17": "Da thay doi gia tri selectable cua tat ca cac TextDraw duoc nhom.",
-    "info_18": "Da thay doi gia tri Global / Player cua tat ca cac TextDraw duoc nhom."
+    "info_18": "Da thay doi gia tri Global / Player cua tat ca cac TextDraw duoc nhom.",
+    "btn_confirm": "Xác nhận",
+    "btn_cancel": "Hủy",
+    "info_8_confirm": "Bạn có chắc muốn xóa %s textdraw đã nhóm không?"
   },
   "color_mode": {
     "1": "Mau sac van ban",
@@ -495,7 +438,6 @@
     "index": "Index: %s",
     "no_undo": "No undo data.",
     "no_grouped": "No grouped items.",
-    "group_saved": "Group changes saved.",
     "confirm_title": "Confirm",
     "confirm_info": "Apply changes?",
     "confirm_yes": "Yes",
@@ -522,5 +464,9 @@
   "sprite": {
     "title": "Sprite Browser",
     "title_lib": "Sprite Browser :: %s"
+  },
+  "td_type": {
+    "global": "Toàn cầu",
+    "player": "Người chơi"
   }
 }

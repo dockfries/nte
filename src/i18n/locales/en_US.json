@@ -1,7 +1,7 @@
 {
   "editor": {
     "lang_selection": "Your language is set to English.",
-    "shortcuts": "Usage:   [Arrow keys],   [SPACE key],   [N key],   [ENTER key]"
+    "textdraw_limit": "TextDraw limit reached."
   },
   "work_env": {
     "title": "What do you preffer?",
@@ -57,8 +57,7 @@
     "error_2": "The project name is too long.",
     "error_3": "There are invalid characters in the project name.",
     "error_4": "There is already a project with that name.",
-    "error_5": "To create a new project, close the existing project.",
-    "info_1": "Project \"%s\" {FFFFFF}created."
+    "error_5": "To create a new project, close the existing project."
   },
   "projects": {
     "title": "Projects [%s / %s]",
@@ -76,14 +75,11 @@
     "btn_1": "Choose",
     "btn_2": "Back",
     "error_1": "This project is already loaded.",
-    "error_2": "To load a new project close the existing project.",
-    "error_3": "The project cannot be loaded because the database file has not been found.",
     "info": "Project \"%s\" {FFFFFF}loaded. [Global TDs: %s, Player TDs: %s, Total: %s]",
     "warn_title": "Delete project",
     "warn_content": "{FFFFFF}Are you sure you want to delete the project?",
     "warn_btn1": "Yes",
     "warn_btn2": "No",
-    "warn_info": "Project \"%s\" deleted.",
     "warn_error": "You need to close the project first."
   },
   "import": {
@@ -108,10 +104,6 @@
     "error": "You didn't create any textdraw.",
     "error2": "You must create or load a project for the export process.",
     "info": "Project \"%s.txt\" exported. [Global TDs: %s, Player TDs: %s, Total: %s]"
-  },
-  "close_project": {
-    "error": "To close a project you must have one loaded.",
-    "info": "Project %s has been succesfully closed."
   },
   "settings": {
     "title": "Settings",
@@ -145,10 +137,8 @@
   },
   "new_textdraw": {
     "title": "New",
-    "content": "Preview Models (object, vehicle, skin)",
     "btn1": "Create",
     "btn2": "Close",
-    "new_textdraw": "New textdraw",
     "content_1": "Normal TextDraw",
     "content_2": "Sprite",
     "content_3": "Preview Models"
@@ -207,29 +197,8 @@
     "btn_1": "Choose",
     "btn_2": "Close"
   },
-  "copy": {
-    "info": "TextDraw copied and selected. Index: %s"
-  },
-  "delete": {
-    "info": "TextDraw deleted. Index: %s"
-  },
   "size": {
-    "title": "Manual editing",
-    "content_1": "{FFFFFF}Enter the new values you want to use.",
-    "content_2": "{70a1ff}Example:",
-    "content_3": "{ffffff}10 20  or  10.0 20.0",
-    "content_4": "{70a1ff}Current values:",
-    "content_5": "{eccc68}X: {FFFFFF}%s",
-    "content_6": "{eccc68}Y: {FFFFFF}%s",
-    "content_7": "{70a1ff}For X value only:",
-    "content_8": "{ffffff}value 0",
-    "content_9": "{70a1ff}For y value only:",
-    "content_10": "{ffffff}0 value",
-    "content_11": "{FFFFFF}Enter {ff7f50}0 0 {FFFFFF} to remove the textsize feature.",
-    "btn_1": "Update",
-    "btn_2": "Close",
-    "error_1": "You entered an incorrect value.",
-    "info_1": "Values have been updated."
+    "title": "Manual editing"
   },
   "text": {
     "title": "Text",
@@ -239,15 +208,6 @@
     "btn2": "Close",
     "error": "You must specify a text.",
     "info": "The text has been changed."
-  },
-  "outline_shadow": {
-    "title": "Manual edit",
-    "content_1": "{f9ca24}Current value: {FFFFFF}%s",
-    "content_2": "{FFFFFF}Enter the value you want to use. Type {f9ca24}0 {FFFFFF} to remove.",
-    "btn_1": "Set",
-    "btn_2": "Close",
-    "error": "You entered an incorrect value.",
-    "info_1": "Value updated."
   },
   "color": {
     "title": "Colors",
@@ -274,7 +234,6 @@
     "content_3": "{FFFFFF}66 135 245",
     "content_4": "{FFFFFF}66, 135, 245",
     "content_5": "{FFFFFF}rgb(66, 135, 245)",
-    "content_6": "{FFFFFF}rgb(66, 135, 245);",
     "btn_1": "Change",
     "btn_2": "Back",
     "error": "The RGB code you entered is incorrect."
@@ -300,32 +259,7 @@
     "veh_col_1": "Vehicle Color 1",
     "veh_col_2": "Vehicle Color 2",
     "btn_1": "Choose",
-    "btn_2": "Close",
-    "error": "You entered an incorrect value.",
-    "info_1": "Values have been updated."
-  },
-  "preview_models_manual": {
-    "title": "Manual edit",
-    "content_1": "{FFFFFF}Enter the value you want to use.",
-    "content_2": "{badc58}Your current value is: {FFFFFF}%s",
-    "content_3": "{badc58}Your current value is: {FFFFFF}%s",
-    "btn_3": "Update",
-    "btn_4": "Close"
-  },
-  "undo_redo": {
-    "title": "Undo and Redo",
-    "content_1": "Choose the index you want to show. The index can be from {ff7979}1 {ffffff}to {ff7979}#%d",
-    "btn_1": "Show",
-    "btn_2": "Close",
-    "error": "You entered an incorrect value."
-  },
-  "undo_redo_confirm": {
-    "title": "Confirm Changes",
-    "content_1": "{FFFFFF}Are you sure you want the confirm the changes?",
-    "btn_1": "Yes",
-    "btn_2": "No",
-    "info_1": "The changes have been saved.",
-    "info_2": "No changes were made."
+    "btn_2": "Close"
   },
   "deleted": {
     "title": "Deleted textdraws [%s / %s]",
@@ -339,7 +273,6 @@
     "btn1": "Restore",
     "btn2": "Back",
     "error": "No deleted textdraws found.",
-    "info": "TextDraw has been restored. New index number: %s",
     "restored": "TextDraw restored. New index: %s",
     "restored_all": "All data restored. Total: %s"
   },
@@ -355,8 +288,7 @@
     "title": "Restore all data",
     "content_1": "{FFFFFF}Are you sure you want to restore all data?",
     "btn1": "Yes",
-    "btn2": "No",
-    "info": "All data has been restored. Total data: %s"
+    "btn2": "No"
   },
   "grouping": {
     "error": "Create a textdraw to use this feature.",
@@ -510,7 +442,6 @@
     "index": "Index: %s",
     "no_undo": "No undo data.",
     "no_grouped": "No grouped items.",
-    "group_saved": "Group changes saved.",
     "confirm_title": "Confirm",
     "confirm_info": "Apply changes?",
     "confirm_yes": "Yes",

@@ -3,8 +3,9 @@ import type { Player } from "@infernus/core";
 import * as DB from "../services/DatabaseService";
 import { ProjectManager } from "../managers/ProjectManager";
 import { HudManager } from "../managers/HudManager";
-import { msgInfo, restoreMouse } from "../utils/helpers";
+import { msgError, msgInfo, restoreMouse } from "../utils/helpers";
 import { COLORS } from "../constants/colors";
+import { CONFIG } from "../constants/config";
 import { getState, setMode, type PlayerState } from "../state";
 import { getPlayerLocale } from "./spawn";
 import { $t } from "../i18n";
@@ -87,6 +88,11 @@ export async function showGlobalVarName(player: Player) {
       await showSettingsMenu(player);
       return;
     }
+    if (inputText && inputText.length > CONFIG.MAX_GPLAYER_NAME) {
+      msgError(player, $t("var_global.error", null, locale));
+      await showGlobalVarName(player);
+      return;
+    }
     if (inputText) {
       ProjectManager.globalName = inputText;
       DB.updateSettingGlobalName(ProjectManager.globalName);
@@ -115,6 +121,11 @@ export async function showPlayerVarName(player: Player) {
     if (!response) {
       // PAWN: return SettingsMenu(playerid)
       await showSettingsMenu(player);
+      return;
+    }
+    if (inputText && inputText.length > CONFIG.MAX_GPLAYER_NAME) {
+      msgError(player, $t("var_global.error", null, locale));
+      await showPlayerVarName(player);
       return;
     }
     if (inputText) {

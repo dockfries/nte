@@ -1,7 +1,7 @@
 {
   "editor": {
     "lang_selection": "语言已设置为中文。",
-    "shortcuts": "操作: [方向键], [空格], [N键], [回车键]"
+    "textdraw_limit": "已达到文本绘图数量上限。"
   },
   "work_env": {
     "title": "请选择工作环境：",
@@ -35,18 +35,18 @@
     "content_5": "关闭项目",
     "btn_1": "选择",
     "btn_2": "关闭",
-    "error_open": "Close the existing project first.",
-    "error_name_empty": "Project name is empty.",
-    "error_name_long": "Project name too long.",
-    "error_name_invalid": "Invalid characters in name.",
-    "error_name_exists": "A project with that name already exists.",
-    "error_load_failed": "Failed to load project settings.",
-    "error_textdraw_load": "Failed to load textdraw %s.",
-    "error_no_open": "No project open.",
-    "error_delete_open": "Close the project first.",
-    "info_created": "Project \"%s\" created.",
-    "info_closed": "Project closed.",
-    "info_deleted": "Project \"%s\" deleted."
+    "error_open": "请先关闭当前项目。",
+    "error_name_empty": "项目名称为空。",
+    "error_name_long": "项目名称过长。",
+    "error_name_invalid": "名称包含无效字符。",
+    "error_name_exists": "已存在同名项目。",
+    "error_load_failed": "加载项目设置失败。",
+    "error_textdraw_load": "加载文本绘图 %s 失败。",
+    "error_no_open": "当前没有打开的项目。",
+    "error_delete_open": "请先关闭项目。",
+    "info_created": "项目 \"%s\" 已创建。",
+    "info_closed": "项目已关闭。",
+    "info_deleted": "项目 \"%s\" 已删除。"
   },
   "project_new": {
     "title": "新建项目",
@@ -57,8 +57,7 @@
     "error_2": "项目名称过长。",
     "error_3": "项目名称包含非法字符。",
     "error_4": "已存在同名项目。",
-    "error_5": "请先关闭当前项目。",
-    "info_1": "项目 \"%s\" {FFFFFF}已创建。"
+    "error_5": "请先关闭当前项目。"
   },
   "projects": {
     "title": "项目列表 [%s / %s]",
@@ -76,14 +75,11 @@
     "btn_1": "选择",
     "btn_2": "返回",
     "error_1": "该项目已加载。",
-    "error_2": "请先关闭当前项目。",
-    "error_3": "无法加载项目，数据库文件不存在。",
     "info": "项目 \"%s\" {FFFFFF}已加载。[全局: %s, 玩家: %s, 总计: %s]",
     "warn_title": "删除项目",
     "warn_content": "{FFFFFF}确认删除该项目？",
     "warn_btn1": "确认",
     "warn_btn2": "取消",
-    "warn_info": "项目 \"%s\" 已删除。",
     "warn_error": "请先关闭当前项目。"
   },
   "import": {
@@ -108,10 +104,6 @@
     "error": "暂无文本绘图可导出。",
     "error2": "请先创建或加载项目。",
     "info": "项目 \"%s.txt\" 已导出。[全局: %s, 玩家: %s, 总计: %s]"
-  },
-  "close_project": {
-    "error": "请先打开一个项目。",
-    "info": "项目 %s 已成功关闭。"
   },
   "settings": {
     "title": "设置",
@@ -145,10 +137,8 @@
   },
   "new_textdraw": {
     "title": "新建",
-    "content": "预览模型（物体、载具、皮肤）",
     "btn1": "创建",
     "btn2": "关闭",
-    "new_textdraw": "新文本绘图",
     "content_1": "普通文本绘图",
     "content_2": "Sprite 精灵图",
     "content_3": "预览模型"
@@ -207,29 +197,8 @@
     "btn_1": "选择",
     "btn_2": "关闭"
   },
-  "copy": {
-    "info": "文本绘图已复制并选中。索引: %s"
-  },
-  "delete": {
-    "info": "文本绘图已删除。索引: %s"
-  },
   "size": {
-    "title": "手动编辑",
-    "content_1": "{FFFFFF}输入新的值。",
-    "content_2": "{70a1ff}示例：",
-    "content_3": "{ffffff}10 20  或  10.0 20.0",
-    "content_4": "{70a1ff}当前值：",
-    "content_5": "{eccc68}X：{FFFFFF}%s",
-    "content_6": "{eccc68}Y：{FFFFFF}%s",
-    "content_7": "{70a1ff}仅 X 值：",
-    "content_8": "{ffffff}值 0",
-    "content_9": "{70a1ff}仅 Y 值：",
-    "content_10": "{ffffff}0 值",
-    "content_11": "{FFFFFF}输入 {ff7f50}0 0 {FFFFFF}可移除文本尺寸。",
-    "btn_1": "更新",
-    "btn_2": "关闭",
-    "error_1": "输入的值不正确。",
-    "info_1": "值已更新。"
+    "title": "手动编辑"
   },
   "text": {
     "title": "文本编辑",
@@ -239,15 +208,6 @@
     "btn2": "关闭",
     "error": "文本不能为空。",
     "info": "文本已修改。"
-  },
-  "outline_shadow": {
-    "title": "手动编辑",
-    "content_1": "{f9ca24}当前值：{FFFFFF}%s",
-    "content_2": "{FFFFFF}输入要使用的值。输入 {f9ca24}0 {FFFFFF}可移除。",
-    "btn_1": "设置",
-    "btn_2": "关闭",
-    "error": "输入的值不正确。",
-    "info_1": "值已更新。"
   },
   "color": {
     "title": "颜色选择",
@@ -274,7 +234,6 @@
     "content_3": "{FFFFFF}66 135 245",
     "content_4": "{FFFFFF}66, 135, 245",
     "content_5": "{FFFFFF}rgb(66, 135, 245)",
-    "content_6": "{FFFFFF}rgb(66, 135, 245);",
     "btn_1": "修改",
     "btn_2": "返回",
     "error": "RGB 代码格式不正确。"
@@ -300,32 +259,7 @@
     "veh_col_1": "载具颜色 1",
     "veh_col_2": "载具颜色 2",
     "btn_1": "选择",
-    "btn_2": "关闭",
-    "error": "输入的值不正确。",
-    "info_1": "值已更新。"
-  },
-  "preview_models_manual": {
-    "title": "手动编辑",
-    "content_1": "{FFFFFF}请输入要使用的值。",
-    "content_2": "{badc58}当前值：{FFFFFF}%s",
-    "content_3": "{badc58}当前值：{FFFFFF}%s",
-    "btn_3": "更新",
-    "btn_4": "关闭"
-  },
-  "undo_redo": {
-    "title": "撤销和重做",
-    "content_1": "选择要查看的索引。索引范围为 {ff7979}1 {ffffff}到 {ff7979}#%d",
-    "btn_1": "查看",
-    "btn_2": "关闭",
-    "error": "输入的值不正确。"
-  },
-  "undo_redo_confirm": {
-    "title": "确认更改",
-    "content_1": "{FFFFFF}确认要保存更改吗？",
-    "btn_1": "确认",
-    "btn_2": "取消",
-    "info_1": "更改已保存。",
-    "info_2": "未做任何更改。"
+    "btn_2": "关闭"
   },
   "deleted": {
     "title": "已删除的文本绘图 [%s / %s]",
@@ -339,9 +273,8 @@
     "btn1": "恢复",
     "btn2": "返回",
     "error": "暂无可恢复的文本绘图。",
-    "info": "文本绘图已恢复。新索引号: %s",
-    "restored": "TextDraw restored. New index: %s",
-    "restored_all": "All data restored. Total: %s"
+    "restored": "文本绘图已恢复。新索引：%s",
+    "restored_all": "所有数据已恢复。总计：%s"
   },
   "deleted_clear": {
     "title": "清除所有数据",
@@ -355,8 +288,7 @@
     "title": "恢复所有数据",
     "content_1": "{FFFFFF}确认恢复所有数据？",
     "btn1": "确认",
-    "btn2": "取消",
-    "info": "所有数据已恢复。总计: %s"
+    "btn2": "取消"
   },
   "grouping": {
     "error": "请先创建文本绘图。",
@@ -496,46 +428,45 @@
     "error_1": "输入的值不正确。"
   },
   "interactive": {
-    "start": "Arrow keys: %s. ENTER: save. N: manual.",
-    "start_pmodel": "Arrow keys: change value. ENTER: save. N: manual.",
-    "start_undo": "LEFT/RIGHT: browse. ENTER: confirm. N: jump.",
-    "start_sel": "LEFT/RIGHT: switch. ENTER: confirm.",
-    "start_swap": "LEFT/RIGHT: swap. ENTER: confirm. N: manual.",
-    "start_gpos": "Arrow keys: move grouped. ENTER: save.",
-    "start_gts": "Arrow keys: resize. ENTER: save.",
-    "saved": "Changes saved.",
-    "saved_undo": "Saved.",
-    "cancelled": "Cancelled.",
-    "selected": "Selected: %s",
-    "index": "Index: %s",
-    "no_undo": "No undo data.",
-    "no_grouped": "No grouped items.",
-    "group_saved": "Group changes saved.",
-    "confirm_title": "Confirm",
-    "confirm_info": "Apply changes?",
-    "confirm_yes": "Yes",
-    "confirm_no": "No",
-    "btn_set": "Set",
-    "btn_back": "Back",
-    "outline_title": "Outline",
-    "outline_value": "Value: %s",
-    "shadow_title": "Shadow",
-    "shadow_value": "Value: %s",
-    "undo_index_title": "Undo Index",
-    "undo_index_info": "Index (1-%s):",
-    "undo_index_go": "Go",
-    "pmodel_title": "Preview Model"
+    "start": "方向键：%s。回车：保存。N：手动输入。",
+    "start_pmodel": "方向键：调整数值。回车：保存。N：手动输入。",
+    "start_undo": "左/右：浏览。回车：确认。N：跳转。",
+    "start_sel": "左/右：切换。回车：确认。",
+    "start_swap": "左/右：交换。回车：确认。N：手动输入。",
+    "start_gpos": "方向键：移动分组。回车：保存。",
+    "start_gts": "方向键：调整大小。回车：保存。",
+    "saved": "更改已保存。",
+    "saved_undo": "已保存。",
+    "cancelled": "已取消。",
+    "selected": "已选择：%s",
+    "index": "索引：%s",
+    "no_undo": "没有撤销数据。",
+    "no_grouped": "没有分组项目。",
+    "confirm_title": "确认",
+    "confirm_info": "应用更改？",
+    "confirm_yes": "是",
+    "confirm_no": "否",
+    "btn_set": "设置",
+    "btn_back": "返回",
+    "outline_title": "轮廓",
+    "outline_value": "值：%s",
+    "shadow_title": "阴影",
+    "shadow_value": "值：%s",
+    "undo_index_title": "撤销索引",
+    "undo_index_info": "索引（1-%s）：",
+    "undo_index_go": "跳转",
+    "pmodel_title": "预览模型"
   },
   "veh": {
-    "usage": "/veh <model id>"
+    "usage": "/veh <模型 ID>"
   },
   "spawn": {
-    "lang_title": "Language Selection",
-    "lang_header": "{badc58}Language\t{badc58}File",
-    "lang_btn": "Select"
+    "lang_title": "语言选择",
+    "lang_header": "{badc58}语言\t{badc58}文件",
+    "lang_btn": "选择"
   },
   "sprite": {
-    "title": "Sprite Browser",
-    "title_lib": "Sprite Browser :: %s"
+    "title": "Sprite 浏览器",
+    "title_lib": "Sprite 浏览器 :: %s"
   }
 }

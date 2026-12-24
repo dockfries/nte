@@ -1,7 +1,7 @@
 {
   "editor": {
     "lang_selection": "Tu idioma está configurado en Español.",
-    "shortcuts": "Uso:   [Teclas de dirección],   [Tecla ESPACIO],   [Tecla N],   [Tecla ENTER]"
+    "textdraw_limit": "Límite de TextDraw alcanzado."
   },
   "work_env": {
     "title": "¿Qué prefieres?",
@@ -57,8 +57,7 @@
     "error_2": "El nombre del proyecto es demasiado largo.",
     "error_3": "Hay caracteres inválidos en el nombre del proyecto.",
     "error_4": "Ya existe un proyecto con ese nombre.",
-    "error_5": "Para crear un nuevo proyecto, cierra el proyecto existente.",
-    "info_1": "Proyecto \"%s\" {FFFFFF}creado."
+    "error_5": "Para crear un nuevo proyecto, cierra el proyecto existente."
   },
   "projects": {
     "title": "Proyectos [%s / %s]",
@@ -76,14 +75,11 @@
     "btn_1": "Elegir",
     "btn_2": "Atrás",
     "error_1": "Este proyecto ya está cargado.",
-    "error_2": "Para cargar un nuevo proyecto cierra el proyecto existente.",
-    "error_3": "El proyecto no puede ser cargado porque el archivo de base de datos no se ha encontrado.",
     "info": "Proyecto \"%s\" {FFFFFF}cargado. [TDs Globales: %s, TDs de Jugador: %s, Total: %s]",
     "warn_title": "Eliminar proyecto",
     "warn_content": "{FFFFFF}¿Estás seguro de que deseas eliminar el proyecto?",
     "warn_btn1": "Sí",
     "warn_btn2": "No",
-    "warn_info": "Proyecto \"%s\" eliminado.",
     "warn_error": "Necesitas cerrar el proyecto primero."
   },
   "import": {
@@ -109,10 +105,6 @@
     "error2": "Debes crear o cargar un proyecto para el proceso de exportación.",
     "info": "Proyecto \"%s.txt\" exportado. [TDs Globales: %s, TDs de Jugador: %s, Total: %s]"
   },
-  "close_project": {
-    "error": "Para cerrar un proyecto debes tener uno cargado.",
-    "info": "El proyecto %s ha sido cerrado exitosamente."
-  },
   "settings": {
     "title": "Configuración",
     "header_1": "#",
@@ -131,7 +123,8 @@
     "info": "Hora del juego establecida en %s:00."
   },
   "hud_position": {
-    "info": "Posición del HUD cambiada exitosamente."
+    "info": "Posición del HUD cambiada exitosamente.",
+    "content": "ARRIBA/ABAJO: mover HUD. ENTER: guardar."
   },
   "var_global": {
     "title": "Nombre de variable predeterminado",
@@ -144,10 +137,8 @@
   },
   "new_textdraw": {
     "title": "Nuevo",
-    "content": "Modelos de Vista Previa (objeto, vehículo, skin)",
     "btn1": "Crear",
     "btn2": "Cerrar",
-    "new_textdraw": "Nuevo textdraw",
     "content_1": "TextDraw Normal",
     "content_2": "Sprite",
     "content_3": "Modelos de Vista Previa"
@@ -187,7 +178,7 @@
     "btn1": "Cambiar",
     "btn2": "Cerrar",
     "error": "El número de índice es incorrecto.",
-    "info": "El número de índice del textdraw ha sido cambiado. Nuevo número de índice: %s"
+    "info": "Índices intercambiados: %s <-> %s."
   },
   "var_name": {
     "title": "Editar nombre de variable",
@@ -206,29 +197,8 @@
     "btn_1": "Elegir",
     "btn_2": "Cerrar"
   },
-  "copy": {
-    "info": "TextDraw copiado y seleccionado. Índice: %s"
-  },
-  "delete": {
-    "info": "TextDraw eliminado. Índice: %s"
-  },
   "size": {
-    "title": "Edición manual",
-    "content_1": "{FFFFFF}Ingresa los nuevos valores que deseas usar.",
-    "content_2": "{70a1ff}Ejemplo:",
-    "content_3": "{ffffff}10 20  o  10.0 20.0",
-    "content_4": "{70a1ff}Valores actuales:",
-    "content_5": "{eccc68}X: {FFFFFF}%s",
-    "content_6": "{eccc68}Y: {FFFFFF}%s",
-    "content_7": "{70a1ff}Solo para valor X:",
-    "content_8": "{ffffff}valor 0",
-    "content_9": "{70a1ff}Solo para valor Y:",
-    "content_10": "{ffffff}0 valor",
-    "content_11": "{FFFFFF}Ingresa {ff7f50}0 0 {FFFFFF} para eliminar la característica de tamaño de texto.",
-    "btn_1": "Actualizar",
-    "btn_2": "Cerrar",
-    "error_1": "Ingresaste un valor incorrecto.",
-    "info_1": "Los valores han sido actualizados."
+    "title": "Edición manual"
   },
   "text": {
     "title": "Texto",
@@ -238,15 +208,6 @@
     "btn2": "Cerrar",
     "error": "Debes especificar un texto.",
     "info": "El texto ha sido cambiado."
-  },
-  "outline_shadow": {
-    "title": "Edición manual",
-    "content_1": "{f9ca24}Valor actual: {FFFFFF}%s",
-    "content_2": "{FFFFFF}Ingresa el valor que deseas usar. Escribe {f9ca24}0 {FFFFFF} para eliminar.",
-    "btn_1": "Establecer",
-    "btn_2": "Cerrar",
-    "error": "Ingresaste un valor incorrecto.",
-    "info_1": "Valor actualizado."
   },
   "color": {
     "title": "Colores",
@@ -273,7 +234,6 @@
     "content_3": "{FFFFFF}66 135 245",
     "content_4": "{FFFFFF}66, 135, 245",
     "content_5": "{FFFFFF}rgb(66, 135, 245)",
-    "content_6": "{FFFFFF}rgb(66, 135, 245);",
     "btn_1": "Cambiar",
     "btn_2": "Atrás",
     "error": "El código RGB que ingresaste es incorrecto."
@@ -293,31 +253,13 @@
   "preview_models": {
     "btn_1": "Elegir",
     "btn_2": "Cerrar",
-    "error": "Ingresaste un valor incorrecto.",
-    "info_1": "Los valores han sido actualizados."
-  },
-  "preview_models_manual": {
-    "title": "Edición manual",
-    "content_1": "{FFFFFF}Ingresa el valor que deseas usar.",
-    "content_2": "{badc58}Tu valor actual es: {FFFFFF}%s",
-    "content_3": "{badc58}Tu valor actual es: {FFFFFF}%s",
-    "btn_3": "Actualizar",
-    "btn_4": "Cerrar"
-  },
-  "undo_redo": {
-    "title": "Deshacer y Rehacer",
-    "content_1": "Elige el índice que deseas mostrar. El índice puede ser desde {ff7979}1 {ffffff}hasta {ff7979}#%d",
-    "btn_1": "Mostrar",
-    "btn_2": "Cerrar",
-    "error": "Ingresaste un valor incorrecto."
-  },
-  "undo_redo_confirm": {
-    "title": "Confirmar Cambios",
-    "content_1": "{FFFFFF}¿Estás seguro de que deseas confirmar los cambios?",
-    "btn_1": "Sí",
-    "btn_2": "No",
-    "info_1": "Los cambios han sido guardados.",
-    "info_2": "No se realizaron cambios."
+    "model_id": "ID del modelo",
+    "rot_x": "X",
+    "rot_y": "Y",
+    "rot_z": "Z",
+    "zoom": "Zoom",
+    "veh_col_1": "Color del vehículo 1",
+    "veh_col_2": "Color del vehículo 2"
   },
   "deleted": {
     "title": "TextDraws eliminados [%s / %s]",
@@ -331,7 +273,6 @@
     "btn1": "Restaurar",
     "btn2": "Atrás",
     "error": "No se encontraron textdraws eliminados.",
-    "info": "El textdraw ha sido restaurado. Nuevo número de índice: %s",
     "restored": "TextDraw restored. New index: %s",
     "restored_all": "All data restored. Total: %s"
   },
@@ -347,8 +288,7 @@
     "title": "Restaurar todos los datos",
     "content_1": "{FFFFFF}¿Estás seguro de que deseas restaurar todos los datos?",
     "btn1": "Sí",
-    "btn2": "No",
-    "info": "Todos los datos han sido restaurados. Datos totales: %s"
+    "btn2": "No"
   },
   "grouping": {
     "error": "Crea un textdraw para usar esta característica.",
@@ -427,7 +367,10 @@
     "info_15": "Se cambió el color de todos los textdraws agrupados.",
     "info_16": "Se cambió el valor de caja de todos los textdraws agrupados.",
     "info_17": "Se cambió el valor seleccionable de todos los textdraws agrupados.",
-    "info_18": "Se cambió el valor Global / Jugador de todos los textdraws agrupados."
+    "info_18": "Se cambió el valor Global / Jugador de todos los textdraws agrupados.",
+    "btn_confirm": "Confirmar",
+    "btn_cancel": "Cancelar",
+    "info_8_confirm": "¿Seguro que quieres eliminar %s textdraws agrupados?"
   },
   "color_mode": {
     "1": "Color de texto",
@@ -495,7 +438,6 @@
     "index": "Index: %s",
     "no_undo": "No undo data.",
     "no_grouped": "No grouped items.",
-    "group_saved": "Group changes saved.",
     "confirm_title": "Confirm",
     "confirm_info": "Apply changes?",
     "confirm_yes": "Yes",
@@ -522,5 +464,9 @@
   "sprite": {
     "title": "Sprite Browser",
     "title_lib": "Sprite Browser :: %s"
+  },
+  "td_type": {
+    "global": "Global",
+    "player": "Jugador"
   }
 }
