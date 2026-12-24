@@ -1,10 +1,10 @@
 export const COLORS = {
-  MSG_ERROR: 0xff7f50,
-  MSG_INFO: 0x70a1ff,
+  MSG_ERROR: 0xff7f50ff,
+  MSG_INFO: 0x70a1ffff,
   MOUSE_DEFAULT: 0x9980faff, // 0xRRGGBBAA format: purple, full alpha
   HUD_BAR: 724249599,
-  HUD_DISABLED: 0x3d3d3d,
-  SELECTED_TEXTDRAW: 0x5f27cd,
+  HUD_DISABLED: 0x3d3d3dff,
+  SELECTED_TEXTDRAW: 0x5f27cdff,
 };
 
 export const COLOR_PALETTE: number[] = [

@@ -67,6 +67,7 @@ export async function showTimeMenu(player: Player) {
     player.setTime(ProjectManager.hour, 0);
     DB.updateSettingHour(ProjectManager.hour);
     msgInfo(player, $t("time.info", [String(ProjectManager.hour).padStart(2, "0")], locale));
+    restoreMouse(player);
   } catch {
     void 0;
   }
@@ -97,10 +98,12 @@ export async function showGlobalVarName(player: Player) {
       ProjectManager.globalName = inputText;
       DB.updateSettingGlobalName(ProjectManager.globalName);
       msgInfo(player, $t("var_global.info", [ProjectManager.globalName], locale));
+      restoreMouse(player);
     } else {
       ProjectManager.globalName = "Text_Global";
       DB.updateSettingGlobalName(ProjectManager.globalName);
       msgInfo(player, $t("var_global.info", ["Text_Global"], locale));
+      restoreMouse(player);
     }
   } catch {
     void 0;
@@ -132,10 +135,12 @@ export async function showPlayerVarName(player: Player) {
       ProjectManager.playerName = inputText;
       DB.updateSettingPlayerName(ProjectManager.playerName);
       msgInfo(player, $t("var_global.info", [ProjectManager.playerName], locale));
+      restoreMouse(player);
     } else {
       ProjectManager.playerName = "Text_Player";
       DB.updateSettingPlayerName(ProjectManager.playerName);
       msgInfo(player, $t("var_global.info", ["Text_Player"], locale));
+      restoreMouse(player);
     }
   } catch {
     void 0;

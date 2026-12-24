@@ -1,4 +1,5 @@
 import type { Player } from "@infernus/core";
+import type { TextDrawData } from "./types";
 
 export interface PlayerState {
   mode:
@@ -18,6 +19,8 @@ export interface PlayerState {
     | "pmodel";
   interval?: ReturnType<typeof setInterval>;
   backupData?: Record<string, unknown>;
+  undoSnapshot?: TextDrawData;
+  undoGroupSnapshots?: Record<number, TextDrawData>;
   swapIndex?: number;
   selId?: number;
   spawnMode?: number;

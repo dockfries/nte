@@ -495,8 +495,9 @@ function handleClick({
 
   // ESC pressed (cancelled selection)
   if (textDraw === InvalidEnum.TEXT_DRAW) {
+    const cb = closeCallback;
     SpriteClose();
-    if (closeCallback) closeCallback();
+    cb?.();
     return;
   }
 
@@ -504,8 +505,9 @@ function handleClick({
 
   // Close button [3]
   if (td === gui[3]) {
+    const cb = closeCallback;
     SpriteClose();
-    if (closeCallback) closeCallback();
+    cb?.();
     return;
   }
 

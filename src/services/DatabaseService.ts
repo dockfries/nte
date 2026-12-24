@@ -151,6 +151,7 @@ export function getProjectDb(): Database.Database {
 }
 
 export function saveSettings(data: ProjectData): void {
+  getProjectDb().prepare("DELETE FROM settings").run();
   getProjectDb()
     .prepare(
       `INSERT OR REPLACE INTO settings (version, hour, hud_y, global_name, player_name) VALUES (?, ?, ?, ?, ?)`,
@@ -159,7 +160,9 @@ export function saveSettings(data: ProjectData): void {
 }
 
 export function loadSettings(): ProjectData | null {
-  const row = getProjectDb().prepare("SELECT * FROM settings").get() as SettingsRow | undefined;
+  const row = getProjectDb().prepare("SELECT * FROM settings ORDER BY rowid DESC LIMIT 1").get() as
+    | SettingsRow
+    | undefined;
   if (!row) return null;
   return {
     name: "",
@@ -351,6 +354,10 @@ export function insertUndoRedo(id: number, td: TextDrawData): void {
 
 export function deleteUndoRedo(id: number): void {
   getProjectDb().prepare("DELETE FROM undo_redo WHERE id = ?").run(id);
+}
+
+export function hasUndoRedo(id: number): boolean {
+  return !!getProjectDb().prepare("SELECT 1 FROM undo_redo WHERE id = ? LIMIT 1").get(id);
 }
 
 export function loadUndoRedo(id: number): { sid: number; td: TextDrawData }[] {

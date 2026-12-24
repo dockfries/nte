@@ -183,6 +183,8 @@ export async function showListAction(player: Player, id: number, page: number): 
           const maxPg = maxPage(TextDrawManager.count, CONFIG.HUD_LIST_ITEMS);
           const adjustedPage = page > maxPg ? maxPg : page;
           await showListMenu(player, adjustedPage);
+        } else {
+          restoreMouse(player);
         }
         break;
       }
@@ -300,6 +302,7 @@ export async function showVarNameEdit(player: Player, id: number): Promise<void>
     } else {
       msgInfo(player, $t("var_name.info2", null, locale));
     }
+    await showListAction(player, id, getState(player).listPage ?? 1);
   } catch {
     // DialogException
   }
@@ -346,6 +349,9 @@ export async function showIndexSwapManual(player: Player, currentId: number): Pr
     }
 
     TextDrawManager.swapIndex(currentId, targetId);
+    UndoRedoManager.deleteForTextDraw(currentId);
+    UndoRedoManager.deleteForTextDraw(targetId);
+    getState(player).swapIndex = targetId;
     msgInfo(player, $t("swap_index.info", [String(currentId), String(targetId)], locale));
     HudManager.rebuild(true);
   } catch {

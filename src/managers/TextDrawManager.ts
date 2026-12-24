@@ -89,15 +89,11 @@ export class TextDrawManager {
     const isNormal = data.font <= 3;
 
     if (isNormal || isSprite) {
-      if (data.letterSize[0] !== 0 || data.letterSize[1] !== 0) {
-        td.setLetterSize(data.letterSize[0], data.letterSize[1]);
-      }
+      td.setLetterSize(data.letterSize[0], data.letterSize[1]);
     }
 
     if (isNormal || isSprite || isPreview) {
-      if (data.textSize[0] !== 0 || data.textSize[1] !== 0) {
-        td.setTextSize(data.textSize[0], data.textSize[1]);
-      }
+      td.setTextSize(data.textSize[0], data.textSize[1]);
     }
 
     td.setString(data.string);
@@ -105,8 +101,8 @@ export class TextDrawManager {
     td.setColor(data.color);
     td.useBox(data.useBox !== 0);
     td.setBoxColors(data.boxColor);
-    td.setShadow(data.shadow);
-    td.setOutline(data.outline);
+    td.setShadow(Math.max(0, data.shadow));
+    td.setOutline(Math.max(0, data.outline));
     td.setBackgroundColors(data.bgColor);
     td.setFont(data.font as TextDrawFontsEnum);
     td.setProportional(data.proportional !== 0);
@@ -238,8 +234,9 @@ export class TextDrawManager {
     if (!src) return -1;
     const newId = TextDrawManager.allocId();
     if (newId < 0) return -1;
-    // PAWN: gTextdraws[id] = gTextdraws[src]; — fully preserves varName
-    const data = { ...src, id: newId, group: 0 };
+    const data = structuredClone(src);
+    data.id = newId;
+    data.group = 0;
     TextDrawManager._data.set(newId, data);
     TextDrawManager.renderAndShow(newId);
     DB.insertTextDraw(data);

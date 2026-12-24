@@ -17,6 +17,7 @@ export function enterInteractive(player: Player) {
   const s = getState(player);
   // Hide HUD toolbar and disable mouse (matching PAWN behavior)
   HudManager.hideAll();
+  s.mouseEnabled = false;
   player.cancelSelectTextDraw();
   // PAWN: freeze player in world mode so keys are only processed by the mode timer
   if (s.spawnMode === 1) {
@@ -27,7 +28,6 @@ export function enterInteractive(player: Player) {
     string,
     unknown
   >;
-  s.mouseEnabled = false;
 }
 
 function exitInteractive(player: Player) {
@@ -51,8 +51,9 @@ function exitInteractive(player: Player) {
 function startGeneric(player: Player, mode: PlayerState["mode"], label: string) {
   const id = TextDrawManager.selectedId;
   if (id < 0) return;
-  // Save undo BEFORE making changes (stores the current state as snapshot)
-  UndoRedoManager.add(id);
+  const s = getState(player);
+  const before = TextDrawManager.getData(id);
+  s.undoSnapshot = before ? structuredClone(before) : undefined;
   setMode(player, mode);
   enterInteractive(player);
   const locale = getPlayerLocale(player);
@@ -255,9 +256,9 @@ export function startSH(player: Player) {
 export function startPreviewModels(player: Player, propertyIndex: number) {
   const id = TextDrawManager.selectedId;
   if (id < 0) return;
-  // Save undo
-  UndoRedoManager.add(id);
   const s = getState(player);
+  const before = TextDrawManager.getData(id);
+  s.undoSnapshot = before ? structuredClone(before) : undefined;
   setMode(player, "pmodel");
   s.selId = propertyIndex; // reuse selId to store the property index
   enterInteractive(player);
@@ -436,7 +437,7 @@ export function startUndo(player: Player) {
   s.backupData = data ? { ...data } : {};
   const entry = UndoRedoManager.applyToTextDraw(id);
   if (entry)
-    TextDrawManager.updateProperty(id, (td) => {
+    TextDrawManager.updatePropertyAnim(id, (td) => {
       Object.assign(td, entry);
     });
   HudManager.setInfoText(`~g~~h~Index: ~w~~h~1 / ${UndoRedoManager.total}`);
@@ -490,8 +491,14 @@ export async function confirmMode(player: Player, s: PlayerState) {
     // which doesn't write to DB on each tick; DB write happens here on confirm)
     if (id >= 0) {
       const data = TextDrawManager.getData(id);
-      if (data) DB.updateTextDraw(data);
+      if (data) {
+        if (s.undoSnapshot && JSON.stringify(s.undoSnapshot) !== JSON.stringify(data)) {
+          UndoRedoManager.addSnapshot(s.undoSnapshot);
+        }
+        DB.updateTextDraw(data);
+      }
     }
+    s.undoSnapshot = undefined;
     msgInfo(player, $t("interactive.saved", null, locale));
   } else if (prevMode === "sel" && s.selId !== undefined) {
     TextDrawManager.selectedId = s.selId;
@@ -520,7 +527,7 @@ export async function confirmMode(player: Player, s: PlayerState) {
         msgInfo(player, $t("interactive.saved_undo", null, locale));
       } else {
         if (s.backupData)
-          TextDrawManager.updateProperty(id, (td) => {
+          TextDrawManager.updatePropertyAnim(id, (td) => {
             Object.assign(td, s.backupData);
           });
         msgInfo(player, $t("interactive.cancelled", null, locale));
@@ -589,7 +596,7 @@ export async function manualMode(player: Player, s: PlayerState) {
       if (resp.response && resp.inputText) {
         const parts = resp.inputText.split(/\s+/).map(Number);
         if (parts.length >= 1 && !isNaN(parts[0]))
-          TextDrawManager.updateProperty(id, (td) => {
+          TextDrawManager.updatePropertyAnim(id, (td) => {
             td.pos[0] = parts[0];
             if (parts[1] !== undefined && !isNaN(parts[1])) td.pos[1] = parts[1];
           });
@@ -855,6 +862,8 @@ export function startIndexSwap(player: Player, id: number) {
       const prev = TextDrawManager.getPrevId(s.swapIndex);
       if (prev !== s.swapIndex) {
         TextDrawManager.swapIndex(s.swapIndex, prev);
+        UndoRedoManager.deleteForTextDraw(s.swapIndex);
+        UndoRedoManager.deleteForTextDraw(prev);
         s.swapIndex = prev;
         HudManager.setInfoText(`Swap: ${prev}/${TextDrawManager.count - 1}`);
       }
@@ -863,6 +872,8 @@ export function startIndexSwap(player: Player, id: number) {
       const next = TextDrawManager.getNextId(s.swapIndex);
       if (next !== s.swapIndex) {
         TextDrawManager.swapIndex(s.swapIndex, next);
+        UndoRedoManager.deleteForTextDraw(s.swapIndex);
+        UndoRedoManager.deleteForTextDraw(next);
         s.swapIndex = next;
         HudManager.setInfoText(`Swap: ${next}/${TextDrawManager.count - 1}`);
       }
@@ -885,11 +896,12 @@ export function startGroupPosition(player: Player) {
     msgError(player, $t("interactive.no_grouped", null, locale));
     return;
   }
-  // Save undo for all grouped items before making changes
-  for (const [id] of TextDrawManager.data) {
-    if (TextDrawManager.getData(id)?.group === 1) UndoRedoManager.add(id);
-  }
   const s = getState(player);
+  s.undoGroupSnapshots = {};
+  for (const [id] of TextDrawManager.data) {
+    const data = TextDrawManager.getData(id);
+    if (data?.group === 1) s.undoGroupSnapshots[id] = structuredClone(data);
+  }
   setMode(player, "gpos");
   enterInteractive(player);
   msgInfo(player, $t("interactive.start_gpos", null, locale));
@@ -958,11 +970,12 @@ export function startGroupTextsize(player: Player, mode: number) {
     msgError(player, $t("interactive.no_grouped", null, locale));
     return;
   }
-  // Save undo for all grouped items before making changes
-  for (const [id] of TextDrawManager.data) {
-    if (TextDrawManager.getData(id)?.group === 1) UndoRedoManager.add(id);
-  }
   const s = getState(player);
+  s.undoGroupSnapshots = {};
+  for (const [id] of TextDrawManager.data) {
+    const data = TextDrawManager.getData(id);
+    if (data?.group === 1) s.undoGroupSnapshots[id] = structuredClone(data);
+  }
   setMode(player, "gts");
   enterInteractive(player);
   msgInfo(player, $t("interactive.start_gts", null, locale));
@@ -1063,8 +1076,14 @@ export function confirmGroup(player: Player, s: PlayerState) {
   setMode(player, "none");
   for (const [id] of TextDrawManager.data) {
     const d = TextDrawManager.getData(id);
-    if (d && d.group === 1) DB.updateTextDraw(d);
+    if (!d || d.group !== 1) continue;
+    const before = s.undoGroupSnapshots?.[id];
+    if (before && JSON.stringify(before) !== JSON.stringify(d)) {
+      UndoRedoManager.addSnapshot(before);
+    }
+    DB.updateTextDraw(d);
   }
+  s.undoGroupSnapshots = undefined;
   msgInfo(player, $t(infoKey, null, locale));
   exitInteractive(player);
 }

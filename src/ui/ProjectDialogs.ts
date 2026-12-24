@@ -406,14 +406,21 @@ export async function showImportMenu(player: Player) {
       return;
     }
 
-    const imported = importFile(player, resolvedPath);
+    const gBefore = TextDrawManager.getGlobalCount();
+    const pBefore = TextDrawManager.getPlayerCount();
+    const result = importFile(player, resolvedPath);
+    const imported = result.imported;
     if (imported > 0) {
-      const g = TextDrawManager.getGlobalCount();
-      const p = TextDrawManager.getPlayerCount();
-      msgInfo(player, $t("import.info", [filename, String(g), String(p), String(g + p)], locale));
+      const g = TextDrawManager.getGlobalCount() - gBefore;
+      const p = TextDrawManager.getPlayerCount() - pBefore;
+      if (!result.limitReached) {
+        msgInfo(player, $t("import.info", [filename, String(g), String(p), String(g + p)], locale));
+      }
       HudManager.rebuild(true);
     } else {
-      msgError(player, $t("import.error_5", null, locale));
+      if (!result.limitReached) {
+        msgError(player, $t("import.error_5", null, locale));
+      }
       await showImportMenu(player);
     }
   } catch {
@@ -428,7 +435,7 @@ const IMPORT_NONE = 0;
 const IMPORT_GLOBAL = 1;
 const IMPORT_PLAYER = 2;
 
-function importFile(player: Player, filePath: string): number {
+function importFile(player: Player, filePath: string): { imported: number; limitReached: boolean } {
   const content = fs.readFileSync(filePath, "utf-8");
   const lines = content.split(/\r?\n/);
 
@@ -439,11 +446,6 @@ function importFile(player: Player, filePath: string): number {
   const locale = getPlayerLocale(player);
 
   for (let raw of lines) {
-    if (TextDrawManager.count >= CONFIG.MAX_TEXTDRAWS) {
-      msgError(player, $t("import.error_4", null, locale));
-      break;
-    }
-
     // Strip trailing newline/carriage return
     raw = raw.replace(/[\r\n]+$/, "");
 
@@ -464,19 +466,14 @@ function importFile(player: Player, filePath: string): number {
       const x = parseFloat(parts[0]?.trim() ?? "0");
       const y = parseFloat(parts[1]?.trim() ?? "0");
 
-      // Extract text between quotes
-      const quoteStart = buffer.indexOf('"');
-      if (quoteStart !== -1) {
-        buffer = buffer.substring(quoteStart + 1);
-        const quoteEnd = buffer.indexOf('"');
-        if (quoteEnd !== -1) {
-          buffer = buffer.substring(0, quoteEnd);
-        }
-      }
-
-      let textContent = buffer;
+      let textContent = extractQuotedPawnString(raw) ?? buffer;
       if (textContent.length === 0 || textContent === '")' || textContent === ")") {
         textContent = "_";
+      }
+
+      if (TextDrawManager.count >= CONFIG.MAX_TEXTDRAWS) {
+        msgError(player, $t("import.error_4", null, locale));
+        return { imported: g + p, limitReached: true };
       }
 
       const newId = TextDrawManager.allocId();
@@ -531,19 +528,14 @@ function importFile(player: Player, filePath: string): number {
       const x = parseFloat(parts[0]?.trim() ?? "0");
       const y = parseFloat(parts[1]?.trim() ?? "0");
 
-      // Extract text between quotes
-      const quoteStart = buffer.indexOf('"');
-      if (quoteStart !== -1) {
-        buffer = buffer.substring(quoteStart + 1);
-        const quoteEnd = buffer.indexOf('"');
-        if (quoteEnd !== -1) {
-          buffer = buffer.substring(0, quoteEnd);
-        }
-      }
-
-      let textContent = buffer;
+      let textContent = extractQuotedPawnString(raw) ?? buffer;
       if (textContent.length === 0 || textContent === '")' || textContent === ")") {
         textContent = "_";
+      }
+
+      if (TextDrawManager.count >= CONFIG.MAX_TEXTDRAWS) {
+        msgError(player, $t("import.error_4", null, locale));
+        return { imported: g + p, limitReached: true };
       }
 
       const newId = TextDrawManager.allocId();
@@ -601,16 +593,31 @@ function importFile(player: Player, filePath: string): number {
     }
   }
 
-  return g + p;
+  return { imported: g + p, limitReached: false };
 }
 
 function splitByComma(str: string): string[] {
   const result: string[] = [];
-  let depth = 0;
   let current = "";
+  let inQuotes = false;
+  let escaped = false;
   for (const ch of str) {
-    if (ch === '"') depth ^= 1; // toggle inside-quotes flag
-    if (ch === "," && depth === 0) {
+    if (inQuotes && escaped) {
+      current += ch;
+      escaped = false;
+      continue;
+    }
+    if (inQuotes && ch === "\\") {
+      current += ch;
+      escaped = true;
+      continue;
+    }
+    if (ch === '"') {
+      inQuotes = !inQuotes;
+      current += ch;
+      continue;
+    }
+    if (ch === "," && !inQuotes) {
       result.push(current);
       current = "";
     } else {
@@ -619,6 +626,45 @@ function splitByComma(str: string): string[] {
   }
   if (current.length > 0) result.push(current);
   return result;
+}
+
+function extractQuotedPawnString(line: string): string | null {
+  const start = line.indexOf('"');
+  if (start === -1) return null;
+  let raw = "";
+  let escaped = false;
+  for (let i = start + 1; i < line.length; i++) {
+    const ch = line[i];
+    if (escaped) {
+      raw += ch;
+      escaped = false;
+      continue;
+    }
+    if (ch === "\\") {
+      raw += ch;
+      escaped = true;
+      continue;
+    }
+    if (ch === '"') return unescapePawnString(raw);
+    raw += ch;
+  }
+  return null;
+}
+
+function unescapePawnString(str: string): string {
+  let out = "";
+  for (let i = 0; i < str.length; i++) {
+    if (str[i] === "\\" && i + 1 < str.length) {
+      const next = str[i + 1];
+      if (next === '"' || next === "\\") {
+        out += next;
+        i++;
+        continue;
+      }
+    }
+    out += str[i];
+  }
+  return out;
 }
 
 /** Extract the value part from a PAWN function call like "TextDrawLetterSize(td, x, y)" */
@@ -644,13 +690,13 @@ function extractValueArgs(line: string): string {
 }
 
 /** Extract comma-separated numeric args after skipping the first parameter (the variable name) */
-function extractNumericArgsAfterFirst(line: string): string[] {
+function extractNumericArgsAfterFirst(line: string, skipFirst = 1): string[] {
   const args = extractValueArgs(line);
   if (!args) return [];
   // Skip the first argument (variable name / array access)
   const parts = splitByComma(args);
-  if (parts.length <= 1) return [];
-  return parts.slice(1).map((s) => s.trim());
+  if (parts.length <= skipFirst) return [];
+  return parts.slice(skipFirst).map((s) => s.trim());
 }
 
 /** Extract the last single numeric value from a function call */
@@ -712,11 +758,11 @@ function applyGlobalProperty(line: string, id: number) {
   } else if (line.includes("TextDrawSetShadow")) {
     const val = extractSingleArg(line);
     const num = parseInt(val, 10);
-    if (!isNaN(num)) data.shadow = num;
+    if (!isNaN(num)) data.shadow = Math.max(0, num);
   } else if (line.includes("TextDrawSetOutline")) {
     const val = extractSingleArg(line);
     const num = parseInt(val, 10);
-    if (!isNaN(num)) data.outline = num;
+    if (!isNaN(num)) data.outline = Math.max(0, num);
   } else if (
     line.includes("TextDrawBackgroundColor") ||
     line.includes("TextDrawBackgroundColour")
@@ -770,14 +816,14 @@ function applyPlayerProperty(line: string, id: number) {
   if (!data) return;
 
   if (line.includes("PlayerTextDrawLetterSize")) {
-    const args = extractNumericArgsAfterFirst(line);
+    const args = extractNumericArgsAfterFirst(line, 2);
     if (args.length >= 2) {
       const x = parseFloat(args[0]);
       const y = parseFloat(args[1]);
       if (!isNaN(x) && !isNaN(y)) data.letterSize = [x, y];
     }
   } else if (line.includes("PlayerTextDrawTextSize")) {
-    const args = extractNumericArgsAfterFirst(line);
+    const args = extractNumericArgsAfterFirst(line, 2);
     if (args.length >= 2) {
       const x = parseFloat(args[0]);
       const y = parseFloat(args[1]);
@@ -800,11 +846,11 @@ function applyPlayerProperty(line: string, id: number) {
   } else if (line.includes("PlayerTextDrawSetShadow")) {
     const val = extractSingleArg(line);
     const num = parseInt(val, 10);
-    if (!isNaN(num)) data.shadow = num;
+    if (!isNaN(num)) data.shadow = Math.max(0, num);
   } else if (line.includes("PlayerTextDrawSetOutline")) {
     const val = extractSingleArg(line);
     const num = parseInt(val, 10);
-    if (!isNaN(num)) data.outline = num;
+    if (!isNaN(num)) data.outline = Math.max(0, num);
   } else if (
     line.includes("PlayerTextDrawBackgroundColor") ||
     line.includes("PlayerTextDrawBackgroundColour")
@@ -827,7 +873,7 @@ function applyPlayerProperty(line: string, id: number) {
     const num = parseInt(val, 10);
     if (!isNaN(num)) data.previewModel = num;
   } else if (line.includes("PlayerTextDrawSetPreviewRot")) {
-    const args = extractNumericArgsAfterFirst(line);
+    const args = extractNumericArgsAfterFirst(line, 2);
     if (args.length >= 4) {
       data.previewRot = [
         parseFloat(args[0]),
@@ -840,7 +886,7 @@ function applyPlayerProperty(line: string, id: number) {
     line.includes("PlayerTextDrawSetPreviewVehCol") ||
     line.includes("PlayerTextDrawSetPreviewVehicleColours")
   ) {
-    const args = extractNumericArgsAfterFirst(line);
+    const args = extractNumericArgsAfterFirst(line, 2);
     if (args.length >= 2) {
       data.previewVc = [parseInt(args[0], 10) || 0, parseInt(args[1], 10) || 0] as [number, number];
     }

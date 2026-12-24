@@ -2,6 +2,7 @@ import { TextDraw, TextDrawFontsEnum } from "@infernus/core";
 import { COLORS } from "../constants/colors";
 import { TextDrawManager } from "./TextDrawManager";
 import { ProjectManager } from "./ProjectManager";
+import { UndoRedoManager } from "./UndoRedoManager";
 
 export class HudManager {
   private static _buttons: TextDraw[] = [];
@@ -124,6 +125,7 @@ export class HudManager {
     const canBoxColor = hasSelected && selFont <= 3 && selUseBox === 1;
     const canBoxToggle = hasSelected && selFont <= 3;
     const canPreviewModel = hasSelected && selFont === 5;
+    const canUndoRedo = hasSelected && UndoRedoManager.hasHistory(TextDrawManager.selectedId);
 
     const bar = new TextDraw({ x: -5, y: ProjectManager.hudY, text: "LD_SPAC:white" });
     bar.create();
@@ -174,12 +176,12 @@ export class HudManager {
     addBtn(
       "tde-13",
       hasProject && canFontAlignProp,
-      selFont >= 0 ? HudManager.alignSprite(selData!.alignment) : undefined,
+      selFont >= 0 ? HudManager.alignSprite(selData!.alignment) : "tde-18",
     ); // 13 align
     addBtn(
       "tde-14",
       hasProject && canFontAlignProp,
-      selFont >= 0 ? HudManager.proportionalSprite(selData!.proportional) : undefined,
+      selFont >= 0 ? HudManager.proportionalSprite(selData!.proportional) : "tde-21",
     ); // 14 proportional
     addBtn("tde-23", hasProject && canFontAlignProp); // 15 outline (PAWN: tde-23)
     addBtn("tde-24", hasProject && canFontAlignProp); // 16 shadow (PAWN: tde-24)
@@ -189,7 +191,7 @@ export class HudManager {
     addBtn(
       "tde-20",
       hasProject && canBoxToggle,
-      selFont >= 0 ? HudManager.boxSprite(selUseBox) : undefined,
+      selFont >= 0 ? HudManager.boxSprite(selUseBox) : "tde-28",
     ); // 20 box
     addBtn(
       "tde-21",
@@ -200,9 +202,9 @@ export class HudManager {
     addBtn(
       "tde-23",
       hasProject && hasSelected,
-      selFont >= 0 ? HudManager.globalPlayerSprite(selData!.globalPlayer) : undefined,
+      selFont >= 0 ? HudManager.globalPlayerSprite(selData!.globalPlayer) : "tde-33",
     ); // 23 global/player
-    addBtn("tde-35", hasProject && hasSelected); // 24 undo/redo (PAWN: tde-35)
+    addBtn("tde-35", hasProject && canUndoRedo); // 24 undo/redo (PAWN: tde-35)
   }
 
   static showAll() {

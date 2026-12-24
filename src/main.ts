@@ -199,7 +199,9 @@ TextDrawEvent.onPlayerClickGlobal(({ player, textDraw, next }) => {
 });
 
 function cancelMouse(player: Player) {
-  // PAWN: SetMouse(false) → CancelSelectTextDraw immediately, before any action
+  // Set the flag before cancelling: cancelSelectTextDraw synchronously fires the
+  // INVALID_TEXT_DRAW click handler, which would otherwise re-enable selection.
+  getState(player).mouseEnabled = false;
   player.cancelSelectTextDraw();
 }
 
@@ -336,8 +338,8 @@ function handleClick(player: Player, idx: number) {
 PlayerEvent.onCommandText("mouse", ({ player, next }) => {
   const s = getState(player);
   if (s.mouseEnabled !== false) {
-    player.cancelSelectTextDraw();
     s.mouseEnabled = false;
+    player.cancelSelectTextDraw();
   } else {
     player.selectTextDraw(COLORS.MOUSE_DEFAULT);
     s.mouseEnabled = true;

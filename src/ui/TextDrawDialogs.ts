@@ -70,6 +70,7 @@ export async function showTextEdit(player: Player): Promise<void> {
     });
 
     msgInfo(player, $t("text.info", null, locale));
+    restoreMouse(player);
   } catch {
     // DialogException
   }
@@ -239,6 +240,7 @@ export async function showDeletedMenu(player: Player, page: number): Promise<voi
       case 4: {
         if (await showDeletedRestoreConfirm(player)) {
           DeletedManager.restoreAll(player);
+          restoreMouse(player);
         } else {
           await showDeletedMenu(player, page);
         }
@@ -252,6 +254,7 @@ export async function showDeletedMenu(player: Player, page: number): Promise<voi
         const idx = listItem - 6;
         if (idx >= 0 && idx < rows.length) {
           DeletedManager.restoreOne(player, rows[idx].id);
+          restoreMouse(player);
         }
         break;
       }
@@ -335,6 +338,7 @@ export async function showNewMenu(player: Player): Promise<void> {
           break;
         }
         HudManager.rebuild(true);
+        restoreMouse(player);
         break;
       }
       case 1: {
@@ -351,6 +355,7 @@ export async function showNewMenu(player: Player): Promise<void> {
           break;
         }
         HudManager.rebuild(true);
+        restoreMouse(player);
         break;
       }
     }
@@ -639,9 +644,12 @@ export async function showGroupingMenu(player: Player): Promise<void> {
           break;
         }
         for (const gid of groupedIds) {
-          UndoRedoManager.add(gid);
           DeletedManager.add(gid);
+          UndoRedoManager.deleteForTextDraw(gid);
           TextDrawManager.delete(gid);
+        }
+        if (groupedIds.includes(TextDrawManager.selectedId)) {
+          TextDrawManager.selectedId = -1;
         }
         HudManager.rebuild(true);
         msgInfo(player, $t("grouping.info_8", [String(groupedIds.length)], locale));

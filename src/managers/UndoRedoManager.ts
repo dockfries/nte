@@ -29,6 +29,10 @@ export class UndoRedoManager {
     DB.insertUndoRedo(id, data);
   }
 
+  static addSnapshot(data: TextDrawData) {
+    DB.insertUndoRedo(data.id, data);
+  }
+
   static load(id: number) {
     UndoRedoManager._entries = DB.loadUndoRedo(id);
     UndoRedoManager._currentIndex = 0;
@@ -67,5 +71,9 @@ export class UndoRedoManager {
   static deleteForTextDraw(id: number) {
     DB.deleteUndoRedo(id);
     UndoRedoManager._entries = [];
+  }
+
+  static hasHistory(id: number) {
+    return DB.hasUndoRedo(id);
   }
 }

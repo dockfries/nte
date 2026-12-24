@@ -107,9 +107,16 @@ export class ProjectManager {
       return false;
     }
 
+    const dbPath = path.resolve("scriptfiles", "projects", `${name}.db`);
+    if (!fs.existsSync(dbPath)) {
+      msgError(player, $t("project.error_load_failed", null, locale));
+      return false;
+    }
+
     DB.openProjectDb(name);
     const settings = DB.loadSettings();
     if (!settings) {
+      DB.closeProjectDb();
       msgError(player, $t("project.error_load_failed", null, locale));
       return false;
     }

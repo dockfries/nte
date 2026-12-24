@@ -56,6 +56,7 @@ export async function showColorMenu(player: Player, mode: number) {
         else td.boxColor = color;
       });
       HudManager.rebuild(true);
+      restoreMouse(player);
     }
   } catch {
     void 0;
@@ -95,6 +96,7 @@ async function showHexInput(player: Player, mode: number) {
       else if (mode === 1) td.bgColor = result.hex;
       else td.boxColor = result.hex;
     });
+    restoreMouse(player);
   } catch {
     void 0;
   }
@@ -136,6 +138,7 @@ async function showRgbInput(player: Player, mode: number) {
       else if (mode === 1) td.bgColor = color;
       else td.boxColor = color;
     });
+    restoreMouse(player);
   } catch {
     void 0;
   }
@@ -161,7 +164,8 @@ async function showRgbaInput(player: Player, mode: number) {
     let s = inputText
       .replace(/rgba\(/gi, "")
       .replace(/\)/g, "")
-      .trim();
+      .trim()
+      .replace(/;+$/, "");
     s = s.replace(/,\s*/g, " ");
     const parts = s.split(/\s+/).map(Number);
     if (parts.length !== 4 || parts.some((p) => isNaN(p) || p < 0 || p > 255)) {
@@ -180,6 +184,7 @@ async function showRgbaInput(player: Player, mode: number) {
       else if (mode === 1) td.bgColor = color;
       else td.boxColor = color;
     });
+    restoreMouse(player);
   } catch {
     void 0;
   }
@@ -200,8 +205,7 @@ function startRgbaKeys(player: Player, mode: number) {
   rs.mode = mode;
   rs.index = 0;
 
-  // Save undo before making changes
-  UndoRedoManager.add(id);
+  getState(player).undoSnapshot = structuredClone(data);
 
   // Enter interactive mode: hides HUD, disables mouse, freezes player in world mode
   enterInteractive(player);
